@@ -1,0 +1,641 @@
+<div class="register-page">
+
+  <div class="register-container">
+
+    <!-- =====================================================
+         LEFT SIDE
+    ====================================================== -->
+
+    <div class="register-left">
+
+      <div class="hospital-logo">
+        +
+      </div>
+
+      <h1>CarePlus</h1>
+
+      <p>
+        HOSPITAL MANAGEMENT SYSTEM
+      </p>
+
+
+      <div class="welcome-text">
+
+        <h2>
+          Create Your Hospital Account
+        </h2>
+
+        <p>
+          Register your hospital staff account and
+          assign the correct hospital role and permissions.
+        </p>
+
+      </div>
+
+
+      <!-- =================================================
+           FEATURES
+      ================================================== -->
+
+      <div class="features">
+
+        <div class="feature">
+          <span>✓</span>
+          <p>Patient Management</p>
+        </div>
+
+        <div class="feature">
+          <span>✓</span>
+          <p>Doctor & Staff Management</p>
+        </div>
+
+        <div class="feature">
+          <span>✓</span>
+          <p>Appointments & Scheduling</p>
+        </div>
+
+        <div class="feature">
+          <span>✓</span>
+          <p>Billing, Pharmacy & Laboratory</p>
+        </div>
+
+        <div class="feature">
+          <span>✓</span>
+          <p>Reports & Hospital Analytics</p>
+        </div>
+
+      </div>
+
+
+      <!-- =================================================
+           ROLE INFO
+      ================================================== -->
+
+      <div class="role-info">
+
+        <div class="role-info-title">
+          🔐 Role Based Access
+        </div>
+
+        <p>
+          Each staff member receives access only to
+          the modules allowed for their hospital role.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RIGHT SIDE
+    ====================================================== -->
+
+    <div class="register-right">
+
+      <div class="register-card">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <div class="card-header">
+
+          <h2>
+            Create Account
+          </h2>
+
+          <p>
+            Register a hospital staff member
+          </p>
+
+        </div>
+
+
+        <!-- =================================================
+             ERROR
+        ================================================== -->
+
+        @if (errorMessage) {
+
+          <div class="error-message">
+
+            <span>!</span>
+
+            <div>
+              {{ errorMessage }}
+            </div>
+
+          </div>
+
+        }
+
+
+        <!-- =================================================
+             SUCCESS
+        ================================================== -->
+
+        @if (successMessage) {
+
+          <div class="success-message">
+
+            <span>✓</span>
+
+            <div>
+              {{ successMessage }}
+            </div>
+
+          </div>
+
+        }
+
+
+        <!-- =================================================
+             FORM
+        ================================================== -->
+
+        <form
+          (ngSubmit)="register()"
+          #registerForm="ngForm"
+          novalidate
+        >
+
+
+          <!-- =================================================
+               HOSPITAL NAME
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Hospital Name
+            </label>
+
+            <div class="input-box">
+
+              <span>🏥</span>
+
+              <input
+                type="text"
+                name="hospitalName"
+                [(ngModel)]="user.hospitalName"
+                placeholder="Enter hospital name"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               HOSPITAL CODE
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Hospital Code
+            </label>
+
+            <div class="input-box">
+
+              <span>🔑</span>
+
+              <input
+                type="text"
+                name="hospitalCode"
+                [(ngModel)]="user.hospitalCode"
+                placeholder="Enter hospital code"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               FULL NAME
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Full Name
+            </label>
+
+            <div class="input-box">
+
+              <span>👤</span>
+
+              <input
+                type="text"
+                name="fullName"
+                [(ngModel)]="user.fullName"
+                placeholder="Enter full name"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               EMAIL
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Email Address
+            </label>
+
+            <div class="input-box">
+
+              <span>✉</span>
+
+              <input
+                type="email"
+                name="email"
+                [(ngModel)]="user.email"
+                placeholder="Enter email address"
+                required
+                email
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               MOBILE
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Mobile Number
+            </label>
+
+            <div class="input-box">
+
+              <span>📱</span>
+
+              <input
+                type="tel"
+                name="mobile"
+                [(ngModel)]="user.mobile"
+                placeholder="Enter 10 digit mobile number"
+                maxlength="10"
+                minlength="10"
+                pattern="[0-9]{10}"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               ROLE
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Hospital Role
+            </label>
+
+            <div class="input-box select-box">
+
+              <span>👤</span>
+
+              <select
+                name="role"
+                [(ngModel)]="user.role"
+                (ngModelChange)="onRoleChange()"
+                required
+              >
+
+                <option value="">
+                  Select hospital role
+                </option>
+
+                <option value="OWNER">
+                  Owner
+                </option>
+
+                <option value="DOCTOR">
+                  Doctor
+                </option>
+
+                <option value="RECEPTIONIST">
+                  Receptionist
+                </option>
+
+                <option value="PHARMACIST">
+                  Pharmacist
+                </option>
+
+                <option value="ACCOUNTANT">
+                  Accountant
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               ROLE PERMISSIONS
+          ================================================== -->
+
+          @if (user.role) {
+
+            <div class="permissions-box">
+
+              <div class="permissions-header">
+
+                <div>
+
+                  <strong>
+                    Role Permissions
+                  </strong>
+
+                  <span>
+                    {{ getRoleDisplayName() }}
+                  </span>
+
+                </div>
+
+                <div class="permission-count">
+                  {{ getPermissions().length }}
+                </div>
+
+              </div>
+
+
+              <div class="permissions-list">
+
+                @for (
+                  permission of getPermissions();
+                  track permission.name
+                ) {
+
+                  <div class="permission-item">
+
+                    <span class="permission-check">
+                      ✓
+                    </span>
+
+                    <span>
+                      {{ permission.name }}
+                    </span>
+
+                  </div>
+
+                }
+
+              </div>
+
+            </div>
+
+          }
+
+
+          <!-- =================================================
+               DEPARTMENT
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Department
+            </label>
+
+            <div class="input-box select-box">
+
+              <span>🏢</span>
+
+              <select
+                name="department"
+                [(ngModel)]="user.department"
+              >
+
+                <option value="">
+                  Select department
+                </option>
+
+                <option value="GENERAL">
+                  General Medicine
+                </option>
+
+                <option value="CARDIOLOGY">
+                  Cardiology
+                </option>
+
+                <option value="ORTHOPEDICS">
+                  Orthopedics
+                </option>
+
+                <option value="PEDIATRICS">
+                  Pediatrics
+                </option>
+
+                <option value="GYNECOLOGY">
+                  Gynecology
+                </option>
+
+                <option value="SURGERY">
+                  Surgery
+                </option>
+
+                <option value="ENT">
+                  ENT
+                </option>
+
+                <option value="DERMATOLOGY">
+                  Dermatology
+                </option>
+
+                <option value="OPHTHALMOLOGY">
+                  Ophthalmology
+                </option>
+
+                <option value="EMERGENCY">
+                  Emergency
+                </option>
+
+                <option value="LABORATORY">
+                  Laboratory
+                </option>
+
+                <option value="PHARMACY">
+                  Pharmacy
+                </option>
+
+                <option value="BILLING">
+                  Billing
+                </option>
+
+                <option value="ADMINISTRATION">
+                  Administration
+                </option>
+
+                <option value="OTHER">
+                  Other
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               PASSWORD
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Password
+            </label>
+
+            <div class="input-box">
+
+              <span>🔒</span>
+
+              <input
+                type="password"
+                name="password"
+                [(ngModel)]="user.password"
+                placeholder="Create password"
+                minlength="6"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               CONFIRM PASSWORD
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Confirm Password
+            </label>
+
+            <div class="input-box">
+
+              <span>🔐</span>
+
+              <input
+                type="password"
+                name="confirmPassword"
+                [(ngModel)]="user.confirmPassword"
+                placeholder="Confirm password"
+                minlength="6"
+                required
+              />
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               TERMS
+          ================================================== -->
+
+          <div class="terms">
+
+            <input
+              type="checkbox"
+              name="termsAccepted"
+              [(ngModel)]="user.termsAccepted"
+              required
+            />
+
+            <span>
+              I agree to the Terms & Conditions
+            </span>
+
+          </div>
+
+
+          <!-- =================================================
+               REGISTER BUTTON
+          ================================================== -->
+
+          <button
+            type="submit"
+            class="register-button"
+            [disabled]="loading"
+          >
+
+            @if (loading) {
+
+              Creating Account...
+
+            } @else {
+
+              Create {{ getRoleDisplayName() }} Account
+
+            }
+
+          </button>
+
+
+        </form>
+
+
+        <!-- =================================================
+             LOGIN
+        ================================================== -->
+
+        <div class="login-section">
+
+          <span>
+            Already have an account?
+          </span>
+
+          <a routerLink="/login">
+            Login
+          </a>
+
+        </div>
+
+
+        <!-- =================================================
+             BACK
+        ================================================== -->
+
+        <div class="back-section">
+
+          <a routerLink="/dashboard">
+            ← Back to Dashboard
+          </a>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,837 @@
+/* =========================================================
+   REGISTER PAGE
+========================================================= */
+
+.register-page {
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eef7ff,
+      #f8fbff
+    );
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.register-container {
+  width: 100%;
+
+  max-width: 1150px;
+
+  min-height: 700px;
+
+  display: grid;
+
+  grid-template-columns:
+    42% 58%;
+
+  background: #ffffff;
+
+  border-radius: 22px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 20px 60px
+    rgba(0, 60, 120, 0.15);
+}
+
+
+/* =========================================================
+   LEFT
+========================================================= */
+
+.register-left {
+  padding: 50px 42px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      #087f9c,
+      #075985
+    );
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.hospital-logo {
+  width: 70px;
+  height: 70px;
+
+  margin-bottom: 18px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  color: #087f9c;
+
+  font-size: 45px;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 8px 20px
+    rgba(0, 0, 0, .12);
+}
+
+
+/* =========================================================
+   HOSPITAL NAME
+========================================================= */
+
+.register-left h1 {
+  margin: 0;
+
+  font-size: 38px;
+
+  line-height: 1.1;
+
+  font-weight: 800;
+}
+
+.register-left > p {
+  margin: 6px 0 0;
+
+  font-size: 11px;
+
+  letter-spacing: 3px;
+
+  opacity: .85;
+}
+
+
+/* =========================================================
+   WELCOME
+========================================================= */
+
+.welcome-text {
+  margin-top: 45px;
+}
+
+.welcome-text h2 {
+  margin: 0 0 12px;
+
+  font-size: 26px;
+
+  line-height: 1.3;
+}
+
+.welcome-text p {
+  margin: 0;
+
+  max-width: 400px;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+
+  opacity: .9;
+}
+
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.features {
+  margin-top: 30px;
+}
+
+.feature {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.feature span {
+  width: 25px;
+  height: 25px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, .18);
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+.feature p {
+  margin: 0;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   ROLE INFO
+========================================================= */
+
+.role-info {
+  margin-top: 20px;
+
+  padding: 14px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, .15);
+
+  border-radius: 11px;
+
+  background:
+    rgba(255, 255, 255, .08);
+}
+
+.role-info-title {
+  margin-bottom: 5px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+.role-info p {
+  margin: 0;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+
+  opacity: .82;
+}
+
+
+/* =========================================================
+   RIGHT
+========================================================= */
+
+.register-right {
+  padding: 35px 45px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  overflow-y: auto;
+}
+
+.register-card {
+  width: 100%;
+
+  max-width: 500px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.card-header {
+  margin-bottom: 20px;
+}
+
+.card-header h2 {
+  margin: 0;
+
+  color: #123b67;
+
+  font-size: 28px;
+
+  line-height: 1.2;
+}
+
+.card-header p {
+  margin: 7px 0 0;
+
+  color: #718096;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.form-group {
+  margin-bottom: 13px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #344054;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.input-box {
+  height: 45px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 0 12px;
+
+  border:
+    1px solid
+    #d9e2ec;
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.input-box:focus-within {
+  border-color: #087f9c;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(8, 127, 156, .10);
+}
+
+.input-box > span {
+  flex-shrink: 0;
+
+  font-size: 15px;
+}
+
+.input-box input {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #263238;
+
+  font-size: 13px;
+}
+
+.input-box input::placeholder {
+  color: #9aa5b1;
+}
+
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+.select-box {
+  padding-right: 8px;
+}
+
+.select-box select {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #263238;
+
+  font-size: 13px;
+
+  cursor: pointer;
+}
+
+.select-box select option {
+  color: #263238;
+
+  background: #ffffff;
+}
+
+
+/* =========================================================
+   ROLE PERMISSIONS
+========================================================= */
+
+.permissions-box {
+  margin:
+    2px 0 15px;
+
+  padding: 13px;
+
+  border:
+    1px solid
+    #dce7f2;
+
+  border-radius: 11px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8fbff,
+      #f1f8fc
+    );
+}
+
+
+/* HEADER */
+
+.permissions-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 10px;
+}
+
+.permissions-header > div:first-child {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.permissions-header strong {
+  color: #123b67;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+.permissions-header span {
+  color: #718096;
+
+  font-size: 10px;
+}
+
+
+/* COUNT */
+
+.permission-count {
+  width: 26px;
+  height: 26px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #087f9c;
+
+  color: #ffffff !important;
+
+  font-size: 10px !important;
+
+  font-weight: 700;
+}
+
+
+/* LIST */
+
+.permissions-list {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 6px;
+}
+
+
+/* ITEM */
+
+.permission-item {
+  min-height: 29px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 4px 7px;
+
+  border:
+    1px solid
+    #e6edf4;
+
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #344054;
+
+  font-size: 10px;
+
+  font-weight: 500;
+}
+
+
+/* CHECK */
+
+.permission-check {
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #e2f8ec;
+
+  color: #159957;
+
+  font-size: 9px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   TERMS
+========================================================= */
+
+.terms {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  margin: 15px 0;
+
+  color: #667085;
+
+  font-size: 11px;
+}
+
+.terms input {
+  width: 15px;
+  height: 15px;
+
+  flex-shrink: 0;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.register-button {
+  width: 100%;
+
+  height: 47px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #087f9c,
+      #075985
+    );
+
+  color: #ffffff;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+.register-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 8px 20px
+    rgba(7, 89, 133, .25);
+}
+
+.register-button:disabled {
+  opacity: .5;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.error-message {
+  margin-bottom: 15px;
+
+  padding: 11px 13px;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  border:
+    1px solid
+    #fecdd3;
+
+  border-radius: 8px;
+
+  background: #fff1f2;
+
+  color: #be123c;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+}
+
+.error-message > span {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #be123c;
+
+  color: #ffffff;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   SUCCESS
+========================================================= */
+
+.success-message {
+  margin-bottom: 15px;
+
+  padding: 11px 13px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  border:
+    1px solid
+    #bbf7d0;
+
+  border-radius: 8px;
+
+  background: #f0fdf4;
+
+  color: #15803d;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.success-message > span {
+  font-size: 16px;
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+.login-section {
+  margin-top: 17px;
+
+  text-align: center;
+
+  color: #667085;
+
+  font-size: 12px;
+}
+
+.login-section a {
+  margin-left: 5px;
+
+  color: #087f9c;
+
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+.login-section a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+.back-section {
+  margin-top: 13px;
+
+  text-align: center;
+}
+
+.back-section a {
+  color: #667085;
+
+  font-size: 11px;
+
+  text-decoration: none;
+}
+
+.back-section a:hover {
+  color: #087f9c;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .register-page {
+    padding: 20px;
+  }
+
+  .register-container {
+    grid-template-columns: 1fr;
+
+    max-width: 600px;
+  }
+
+  .register-left {
+    display: none;
+  }
+
+  .register-right {
+    padding: 35px 30px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 500px) {
+
+  .register-page {
+    padding: 10px;
+  }
+
+  .register-container {
+    min-height: auto;
+
+    border-radius: 15px;
+  }
+
+  .register-right {
+    padding: 25px 17px;
+  }
+
+  .card-header h2 {
+    font-size: 24px;
+  }
+
+  .permissions-list {
+    grid-template-columns: 1fr;
+  }
+
+}

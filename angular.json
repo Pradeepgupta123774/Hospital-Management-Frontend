@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "8a0fa80a-0ab3-431b-b0bb-e79ff81fa351"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -16,31 +17,37 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
+
       "architect": {
         "build": {
           "builder": "@angular/build:application",
+
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
+
             "inlineStyleLanguage": "scss",
+
             "assets": [
               {
                 "glob": "**/*",
                 "input": "public"
               }
             ],
+
             "styles": [
               "src/styles.scss"
             ],
-            "server": "src/main.server.ts",
-            "outputMode": "server",
+
             "security": {
-              "allowedHosts": []
-            },
-            "ssr": {
-              "entry": "src/server.ts"
+              "allowedHosts": [
+                "localhost",
+                "127.0.0.1",
+                "10.42.36.24"
+              ]
             }
           },
+
           "configurations": {
             "production": {
               "budgets": [
@@ -55,28 +62,47 @@
                   "maximumError": "8kB"
                 }
               ],
+
               "outputHashing": "all"
             },
+
             "development": {
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
             }
           },
-          "defaultConfiguration": "production"
+
+          "defaultConfiguration": "development"
         },
+
         "serve": {
           "builder": "@angular/build:dev-server",
+
+          "options": {
+            "host": "0.0.0.0",
+            "port": 4200,
+
+            "allowedHosts": [
+              "localhost",
+              "127.0.0.1",
+              "10.42.36.24"
+            ]
+          },
+
           "configurations": {
             "production": {
               "buildTarget": "hospital-management:build:production"
             },
+
             "development": {
               "buildTarget": "hospital-management:build:development"
             }
           },
+
           "defaultConfiguration": "development"
         },
+
         "test": {
           "builder": "@angular/build:unit-test"
         }

@@ -1,0 +1,1064 @@
+/* =========================================================
+   PHARMACY PAGE
+   ========================================================= */
+
+.pharmacy-page {
+  padding: 2px;
+  min-height: 100%;
+  background: #f5f7fb;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  margin-bottom: 22px;
+}
+
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 8px;
+
+  color: #8a94a6;
+
+  font-size: 12px;
+}
+
+
+.breadcrumb span {
+  color: #b0b8c5;
+}
+
+
+.page-header h1 {
+  margin: 0;
+
+  color: #101828;
+
+  font-size: 28px;
+  font-weight: 750;
+}
+
+
+.page-header p {
+  margin: 6px 0 0;
+
+  color: #667085;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   ADD BUTTON
+   ========================================================= */
+
+.add-medicine-button {
+  height: 43px;
+
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #1764d8;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 12px rgba(23,100,216,.18);
+
+  transition: .2s;
+}
+
+
+.add-medicine-button span {
+  font-size: 20px;
+}
+
+
+.add-medicine-button:hover {
+  background: #1256bc;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 7px 16px rgba(23,100,216,.25);
+}
+
+
+/* =========================================================
+   STATS
+   ========================================================= */
+
+.stats-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, 1fr);
+
+  gap: 14px;
+
+  margin-bottom: 18px;
+}
+
+
+.stat-card {
+  min-height: 118px;
+
+  padding: 18px;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 13px;
+
+  background: #ffffff;
+
+  border:
+    1px solid #e7ebf1;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 2px 7px rgba(16,24,40,.03);
+}
+
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  font-size: 22px;
+}
+
+
+.stat-icon.blue {
+  background: #e8f0ff;
+  color: #2166d5;
+}
+
+
+.stat-icon.green {
+  background: #e2f8eb;
+  color: #1da762;
+}
+
+
+.stat-icon.orange {
+  background: #fff2dc;
+  color: #e69819;
+}
+
+
+.stat-icon.red {
+  background: #ffe9e9;
+  color: #e04444;
+}
+
+
+.stat-icon.purple {
+  background: #eeeaff;
+  color: #7255d8;
+}
+
+
+.stat-title {
+  color: #667085;
+
+  font-size: 12px;
+}
+
+
+.stat-number {
+  margin-top: 3px;
+
+  color: #101828;
+
+  font-size: 26px;
+  font-weight: 750;
+}
+
+
+.stat-description {
+  margin-top: 4px;
+
+  color: #98a2b3;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   FILTER CARD
+   ========================================================= */
+
+.filter-card {
+  min-height: 68px;
+
+  padding: 12px 15px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 17px;
+
+  background: #ffffff;
+
+  border:
+    1px solid #e7ebf1;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 2px 7px rgba(16,24,40,.025);
+}
+
+
+.search-wrapper {
+  height: 40px;
+
+  flex: 1;
+
+  max-width: 550px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 12px;
+
+  border:
+    1px solid #dce2eb;
+
+  border-radius: 8px;
+
+  background: #fafbfc;
+}
+
+
+.search-wrapper > span {
+  color: #7a8495;
+
+  font-size: 21px;
+}
+
+
+.search-wrapper input {
+  width: 100%;
+
+  margin-left: 9px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #344054;
+
+  font-size: 12px;
+}
+
+
+.search-wrapper input::placeholder {
+  color: #98a2b3;
+}
+
+
+.filter-select {
+  height: 40px;
+
+  min-width: 150px;
+
+  padding: 0 11px;
+
+  border:
+    1px solid #dce2eb;
+
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #344054;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+
+.filter-select:focus {
+  border-color: #4384e8;
+}
+
+
+/* =========================================================
+   MEDICINE CARD
+   ========================================================= */
+
+.medicine-card {
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border:
+    1px solid #e7ebf1;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 2px 7px rgba(16,24,40,.03);
+}
+
+
+.card-header {
+  min-height: 68px;
+
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom:
+    1px solid #edf0f4;
+}
+
+
+.card-header h2 {
+  margin: 0;
+
+  color: #101828;
+
+  font-size: 16px;
+}
+
+
+.card-header p {
+  margin: 4px 0 0;
+
+  color: #98a2b3;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+
+table {
+  width: 100%;
+
+  min-width: 1250px;
+
+  border-collapse: collapse;
+}
+
+
+thead {
+  background: #f8faff;
+}
+
+
+th {
+  height: 44px;
+
+  padding: 0 13px;
+
+  text-align: left;
+
+  color: #667085;
+
+  font-size: 10px;
+  font-weight: 650;
+
+  white-space: nowrap;
+}
+
+
+td {
+  height: 69px;
+
+  padding: 9px 13px;
+
+  border-top:
+    1px solid #edf0f4;
+
+  color: #344054;
+
+  font-size: 11px;
+
+  vertical-align: middle;
+}
+
+
+tbody tr {
+  transition: background .15s ease;
+}
+
+
+tbody tr:hover {
+  background: #fbfcff;
+}
+
+
+/* =========================================================
+   MEDICINE INFO
+   ========================================================= */
+
+.medicine-info {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+
+.medicine-icon {
+  width: 37px;
+  height: 37px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background: #eaf2ff;
+
+  font-size: 18px;
+}
+
+
+.medicine-info strong {
+  display: block;
+
+  color: #1764d8;
+
+  font-size: 11px;
+}
+
+
+.medicine-info span {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #98a2b3;
+
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   CATEGORY
+   ========================================================= */
+
+.category-badge {
+  display: inline-flex;
+
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  background: #edf3ff;
+
+  color: #2768d5;
+
+  font-size: 9px;
+  font-weight: 650;
+}
+
+
+/* =========================================================
+   OTHER TABLE DATA
+   ========================================================= */
+
+.manufacturer {
+  color: #475467;
+
+  font-weight: 550;
+}
+
+
+.batch {
+  color: #667085;
+
+  font-size: 10px;
+}
+
+
+.expired-text {
+  color: #dc2626;
+
+  font-weight: 650;
+}
+
+
+.stock-info {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.stock-info strong {
+  color: #344054;
+
+  font-size: 12px;
+}
+
+
+.stock-info span {
+  margin-top: 3px;
+
+  color: #98a2b3;
+
+  font-size: 9px;
+}
+
+
+.price {
+  color: #344054;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 6px 8px;
+
+  border-radius: 7px;
+
+  font-size: 9px;
+  font-weight: 650;
+}
+
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+
+.status-badge.available {
+  background: #e4f8ec;
+
+  color: #188650;
+}
+
+
+.status-badge.low-stock {
+  background: #fff2dc;
+
+  color: #d98b16;
+}
+
+
+.status-badge.out-stock {
+  background: #ffe9e9;
+
+  color: #d63d3d;
+}
+
+
+.status-badge.expired {
+  background: #eeeaff;
+
+  color: #7055cf;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+
+.action-buttons button {
+  height: 30px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  font-size: 9px;
+
+  transition: .15s;
+}
+
+
+.view-action,
+.delete-action {
+  width: 30px;
+
+  border:
+    1px solid #e0e5ed;
+
+  background: #ffffff;
+
+  color: #667085;
+}
+
+
+.view-action:hover {
+  background: #edf4ff;
+
+  color: #1764d8;
+}
+
+
+.stock-action {
+  padding: 0 9px;
+
+  border: none;
+
+  background: #e8f7ee;
+
+  color: #16834d;
+
+  font-weight: 650;
+}
+
+
+.stock-action:hover {
+  background: #d6f1e1;
+}
+
+
+.delete-action:hover {
+  background: #fff0f0;
+
+  color: #dc2626;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.empty-state {
+  height: 250px;
+
+  text-align: center;
+}
+
+
+.empty-icon {
+  margin-bottom: 8px;
+
+  font-size: 38px;
+}
+
+
+.empty-state strong {
+  display: block;
+
+  color: #667085;
+
+  font-size: 14px;
+}
+
+
+.empty-state span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #98a2b3;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background:
+    rgba(15,23,42,.52);
+
+  backdrop-filter: blur(3px);
+}
+
+
+.modal {
+  width: 100%;
+  max-width: 650px;
+
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  background: #ffffff;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 25px 70px rgba(15,23,42,.25);
+
+  animation:
+    modalIn .2s ease;
+}
+
+
+@keyframes modalIn {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(10px)
+      scale(.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+}
+
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.modal-header {
+  min-height: 75px;
+
+  padding: 0 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom:
+    1px solid #edf0f4;
+}
+
+
+.modal-header h2 {
+  margin: 0;
+
+  color: #101828;
+
+  font-size: 18px;
+}
+
+
+.modal-header p {
+  margin: 4px 0 0;
+
+  color: #98a2b3;
+
+  font-size: 11px;
+}
+
+
+.close-button {
+  width: 34px;
+  height: 34px;
+
+  border: none;
+
+  border-radius: 7px;
+
+  background: #f4f6f8;
+
+  color: #667085;
+
+  font-size: 22px;
+
+  cursor: pointer;
+}
+
+
+.close-button:hover {
+  background: #feecec;
+
+  color: #d92d20;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.form-grid {
+  padding: 22px;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 16px;
+}
+
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+
+.form-group label {
+  margin-bottom: 6px;
+
+  color: #344054;
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 41px;
+
+  padding: 0 11px;
+
+  border:
+    1px solid #d9dfe8;
+
+  border-radius: 7px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #344054;
+
+  font-size: 12px;
+
+  transition: .2s;
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #4384e8;
+
+  box-shadow:
+    0 0 0 3px rgba(67,132,232,.10);
+}
+
+
+/* =========================================================
+   MODAL FOOTER
+   ========================================================= */
+
+.modal-footer {
+  min-height: 70px;
+
+  padding: 13px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 9px;
+
+  border-top:
+    1px solid #edf0f4;
+
+  background: #fafbfc;
+}
+
+
+.cancel-button,
+.save-button {
+  height: 38px;
+
+  padding: 0 16px;
+
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+
+.cancel-button {
+  border:
+    1px solid #d9dfe8;
+
+  background: #ffffff;
+
+  color: #475467;
+}
+
+
+.cancel-button:hover {
+  background: #f5f7fa;
+}
+
+
+.save-button {
+  border: none;
+
+  background: #1764d8;
+
+  color: #ffffff;
+}
+
+
+.save-button:hover {
+  background: #1256bc;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1250px) {
+
+  .stats-grid {
+    grid-template-columns:
+      repeat(3, 1fr);
+  }
+
+}
+
+
+@media (max-width: 900px) {
+
+  .stats-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .filter-card {
+    flex-wrap: wrap;
+  }
+
+  .search-wrapper {
+    width: 100%;
+
+    max-width: none;
+
+    flex-basis: 100%;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .page-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 15px;
+  }
+
+  .add-medicine-button {
+    width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-card {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .filter-select {
+    width: 100%;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: auto;
+  }
+
+}

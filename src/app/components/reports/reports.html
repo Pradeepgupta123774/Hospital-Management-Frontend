@@ -1,0 +1,555 @@
+<div class="reports-page">
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+
+  <div class="page-header">
+
+    <div>
+
+      <div class="breadcrumb">
+
+        <span>
+          Dashboard
+        </span>
+
+        <span>
+          ›
+        </span>
+
+        <span>
+          Reports
+        </span>
+
+      </div>
+
+      <h1>
+        Reports
+      </h1>
+
+      <p>
+        View hospital reports, analytics and performance summaries.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="generate-button"
+      (click)="generateReport()"
+    >
+
+      <span>
+        +
+      </span>
+
+      Generate Report
+
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       STATISTICS
+       ===================================================== -->
+
+  <div class="stats-grid">
+
+
+    <!-- TOTAL -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon blue">
+        📊
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Total Reports
+        </div>
+
+        <div class="stat-number">
+          {{ totalReports }}
+        </div>
+
+        <div class="stat-description">
+          Generated reports
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- READY -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon green">
+        ✓
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Ready
+        </div>
+
+        <div class="stat-number">
+          {{ readyReports }}
+        </div>
+
+        <div class="stat-description">
+          Available reports
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- PROCESSING -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon orange">
+        ⏱
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Processing
+        </div>
+
+        <div class="stat-number">
+          {{ processingReports }}
+        </div>
+
+        <div class="stat-description">
+          Reports in progress
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- FAILED -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon red">
+        !
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Failed
+        </div>
+
+        <div class="stat-number">
+          {{ failedReports }}
+        </div>
+
+        <div class="stat-description">
+          Generation failed
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- RECORDS -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon purple">
+        📋
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Total Records
+        </div>
+
+        <div class="stat-number">
+          {{ totalRecords }}
+        </div>
+
+        <div class="stat-description">
+          Data records
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       FILTER
+       ===================================================== -->
+
+  <div class="filter-card">
+
+
+    <div class="search-wrapper">
+
+      <span>
+        ⌕
+      </span>
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search report, department or report ID..."
+      />
+
+    </div>
+
+
+    <select
+      class="filter-select"
+      [(ngModel)]="selectedType"
+    >
+
+      <option value="ALL">
+        All Report Types
+      </option>
+
+      <option value="Patient">
+        Patient
+      </option>
+
+      <option value="Appointment">
+        Appointment
+      </option>
+
+      <option value="Financial">
+        Financial
+      </option>
+
+      <option value="Laboratory">
+        Laboratory
+      </option>
+
+      <option value="Pharmacy">
+        Pharmacy
+      </option>
+
+      <option value="Doctor">
+        Doctor
+      </option>
+
+      <option value="Bed">
+        Bed
+      </option>
+
+      <option value="Department">
+        Department
+      </option>
+
+    </select>
+
+
+    <select
+      class="filter-select"
+      [(ngModel)]="selectedStatus"
+    >
+
+      <option value="ALL">
+        All Status
+      </option>
+
+      <option value="Ready">
+        Ready
+      </option>
+
+      <option value="Processing">
+        Processing
+      </option>
+
+      <option value="Failed">
+        Failed
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <!-- =====================================================
+       REPORT TABLE
+       ===================================================== -->
+
+  <div class="reports-card">
+
+
+    <div class="card-header">
+
+      <div>
+
+        <h2>
+          Hospital Reports
+        </h2>
+
+        <p>
+          {{ filteredReports.length }}
+          reports found
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Report
+            </th>
+
+            <th>
+              Type
+            </th>
+
+            <th>
+              Department
+            </th>
+
+            <th>
+              Generated By
+            </th>
+
+            <th>
+              Date
+            </th>
+
+            <th>
+              Records
+            </th>
+
+            <th>
+              Status
+            </th>
+
+            <th>
+              Action
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          @for (
+            report of filteredReports;
+            track report.id
+          ) {
+
+            <tr>
+
+
+              <!-- REPORT -->
+
+              <td>
+
+                <div class="report-info">
+
+                  <div class="report-icon">
+                    📊
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      {{ report.reportId }}
+                    </strong>
+
+                    <span>
+                      {{ report.title }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+
+              <!-- TYPE -->
+
+              <td>
+
+                <span class="type-badge">
+                  {{ report.type }}
+                </span>
+
+              </td>
+
+
+              <!-- DEPARTMENT -->
+
+              <td>
+
+                <span class="department-name">
+                  {{ report.department }}
+                </span>
+
+              </td>
+
+
+              <!-- GENERATED BY -->
+
+              <td>
+
+                <span class="generated-by">
+                  {{ report.generatedBy }}
+                </span>
+
+              </td>
+
+
+              <!-- DATE -->
+
+              <td>
+
+                <span class="report-date">
+                  {{ report.date }}
+                </span>
+
+              </td>
+
+
+              <!-- RECORDS -->
+
+              <td>
+
+                <strong class="records">
+                  {{ report.records }}
+                </strong>
+
+              </td>
+
+
+              <!-- STATUS -->
+
+              <td>
+
+                <span
+                  class="status-badge"
+
+                  [class.ready]="
+                    report.status === 'Ready'
+                  "
+
+                  [class.processing]="
+                    report.status === 'Processing'
+                  "
+
+                  [class.failed]="
+                    report.status === 'Failed'
+                  "
+                >
+
+                  <span class="status-dot"></span>
+
+                  {{ report.status }}
+
+                </span>
+
+              </td>
+
+
+              <!-- ACTION -->
+
+              <td>
+
+                <div class="action-buttons">
+
+                  <button
+                    type="button"
+                    class="view-action"
+                    title="View Report"
+                    (click)="viewReport(report)"
+                  >
+                    👁
+                  </button>
+
+
+                  <button
+                    type="button"
+                    class="download-action"
+                    title="Download Report"
+                    (click)="downloadReport(report)"
+                  >
+                    ↓
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+          <!-- EMPTY -->
+
+          @if (
+            filteredReports.length === 0
+          ) {
+
+            <tr>
+
+              <td
+                colspan="8"
+                class="empty-state"
+              >
+
+                <div class="empty-icon">
+                  📊
+                </div>
+
+                <strong>
+                  No reports found
+                </strong>
+
+                <span>
+                  Try changing your search or filters.
+                </span>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

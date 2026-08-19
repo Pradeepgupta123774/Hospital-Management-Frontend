@@ -1,0 +1,837 @@
+<div class="pharmacy-page">
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+
+  <div class="page-header">
+
+    <div>
+
+      <div class="breadcrumb">
+
+        Dashboard
+
+        <span>›</span>
+
+        Pharmacy
+
+      </div>
+
+      <h1>
+        Pharmacy
+      </h1>
+
+      <p>
+        Manage medicines, inventory, stock and suppliers.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="add-medicine-button"
+      (click)="openAddMedicine()"
+    >
+
+      <span>+</span>
+
+      Add Medicine
+
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       STATISTICS
+       ===================================================== -->
+
+  <div class="stats-grid">
+
+
+    <!-- TOTAL -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon blue">
+        💊
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Total Medicines
+        </div>
+
+        <div class="stat-number">
+          {{ totalMedicines }}
+        </div>
+
+        <div class="stat-description">
+          Medicines in inventory
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- AVAILABLE -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon green">
+        ✓
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Available
+        </div>
+
+        <div class="stat-number">
+          {{ availableMedicines }}
+        </div>
+
+        <div class="stat-description">
+          In healthy stock
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- LOW STOCK -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon orange">
+        ⚠
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Low Stock
+        </div>
+
+        <div class="stat-number">
+          {{ lowStockMedicines }}
+        </div>
+
+        <div class="stat-description">
+          Need restocking
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- OUT OF STOCK -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon red">
+        !
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Out of Stock
+        </div>
+
+        <div class="stat-number">
+          {{ outOfStockMedicines }}
+        </div>
+
+        <div class="stat-description">
+          Currently unavailable
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- EXPIRED -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon purple">
+        ⏱
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Expired
+        </div>
+
+        <div class="stat-number">
+          {{ expiredMedicines }}
+        </div>
+
+        <div class="stat-description">
+          Expired medicines
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       FILTERS
+       ===================================================== -->
+
+  <div class="filter-card">
+
+    <div class="search-wrapper">
+
+      <span>
+        ⌕
+      </span>
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search medicine, ID, manufacturer or batch..."
+      />
+
+    </div>
+
+
+    <select
+      class="filter-select"
+      [(ngModel)]="selectedStatus"
+    >
+
+      <option value="ALL">
+        All Status
+      </option>
+
+      <option value="Available">
+        Available
+      </option>
+
+      <option value="Low Stock">
+        Low Stock
+      </option>
+
+      <option value="Out of Stock">
+        Out of Stock
+      </option>
+
+      <option value="Expired">
+        Expired
+      </option>
+
+    </select>
+
+
+    <select
+      class="filter-select"
+      [(ngModel)]="selectedCategory"
+    >
+
+      <option value="ALL">
+        All Categories
+      </option>
+
+      <option value="Tablet">
+        Tablet
+      </option>
+
+      <option value="Capsule">
+        Capsule
+      </option>
+
+      <option value="Injection">
+        Injection
+      </option>
+
+      <option value="Syrup">
+        Syrup
+      </option>
+
+      <option value="Inhaler">
+        Inhaler
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <!-- =====================================================
+       MEDICINE TABLE
+       ===================================================== -->
+
+  <div class="medicine-card">
+
+    <div class="card-header">
+
+      <div>
+
+        <h2>
+          Medicine Inventory
+        </h2>
+
+        <p>
+          {{ filteredMedicines.length }}
+          medicines found
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Medicine
+            </th>
+
+            <th>
+              Category
+            </th>
+
+            <th>
+              Manufacturer
+            </th>
+
+            <th>
+              Batch
+            </th>
+
+            <th>
+              Expiry
+            </th>
+
+            <th>
+              Stock
+            </th>
+
+            <th>
+              Price
+            </th>
+
+            <th>
+              Status
+            </th>
+
+            <th>
+              Action
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          @for (
+            medicine of filteredMedicines;
+            track medicine.id
+          ) {
+
+            <tr>
+
+
+              <!-- MEDICINE -->
+
+              <td>
+
+                <div class="medicine-info">
+
+                  <div class="medicine-icon">
+                    💊
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      {{ medicine.name }}
+                    </strong>
+
+                    <span>
+                      {{ medicine.medicineId }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+
+              <!-- CATEGORY -->
+
+              <td>
+
+                <span class="category-badge">
+
+                  {{ medicine.category }}
+
+                </span>
+
+              </td>
+
+
+              <!-- MANUFACTURER -->
+
+              <td>
+
+                <span class="manufacturer">
+
+                  {{ medicine.manufacturer }}
+
+                </span>
+
+              </td>
+
+
+              <!-- BATCH -->
+
+              <td>
+
+                <span class="batch">
+
+                  {{ medicine.batchNumber }}
+
+                </span>
+
+              </td>
+
+
+              <!-- EXPIRY -->
+
+              <td>
+
+                <span
+                  [class.expired-text]="medicine.status === 'Expired'"
+                >
+
+                  {{ medicine.expiryDate }}
+
+                </span>
+
+              </td>
+
+
+              <!-- STOCK -->
+
+              <td>
+
+                <div class="stock-info">
+
+                  <strong>
+                    {{ medicine.quantity }}
+                  </strong>
+
+                  <span>
+                    Reorder: {{ medicine.reorderLevel }}
+                  </span>
+
+                </div>
+
+              </td>
+
+
+              <!-- PRICE -->
+
+              <td>
+
+                <strong class="price">
+
+                  ₹{{ medicine.price.toFixed(2) }}
+
+                </strong>
+
+              </td>
+
+
+              <!-- STATUS -->
+
+              <td>
+
+                <span
+                  class="status-badge"
+                  [class.available]="medicine.status === 'Available'"
+                  [class.low-stock]="medicine.status === 'Low Stock'"
+                  [class.out-stock]="medicine.status === 'Out of Stock'"
+                  [class.expired]="medicine.status === 'Expired'"
+                >
+
+                  <span class="status-dot"></span>
+
+                  {{ medicine.status }}
+
+                </span>
+
+              </td>
+
+
+              <!-- ACTION -->
+
+              <td>
+
+                <div class="action-buttons">
+
+                  <button
+                    type="button"
+                    class="view-action"
+                    title="View"
+                    (click)="viewMedicine(medicine)"
+                  >
+                    👁
+                  </button>
+
+
+                  @if (
+                    medicine.status !== 'Expired'
+                  ) {
+
+                    <button
+                      type="button"
+                      class="stock-action"
+                      title="Update Stock"
+                      (click)="updateStock(medicine)"
+                    >
+                      Stock
+                    </button>
+
+                  }
+
+
+                  <button
+                    type="button"
+                    class="delete-action"
+                    title="Delete"
+                    (click)="deleteMedicine(medicine)"
+                  >
+                    🗑
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+          @if (
+            filteredMedicines.length === 0
+          ) {
+
+            <tr>
+
+              <td
+                colspan="9"
+                class="empty-state"
+              >
+
+                <div class="empty-icon">
+                  💊
+                </div>
+
+                <strong>
+                  No medicines found
+                </strong>
+
+                <span>
+                  Try changing your search or filters.
+                </span>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       ADD MEDICINE MODAL
+       ===================================================== -->
+
+  @if (showAddMedicine) {
+
+    <div
+      class="modal-overlay"
+      (click)="closeAddMedicine()"
+    >
+
+      <div
+        class="modal"
+        (click)="$event.stopPropagation()"
+      >
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+          <div>
+
+            <h2>
+              Add New Medicine
+            </h2>
+
+            <p>
+              Enter medicine inventory details.
+            </p>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeAddMedicine()"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <div class="form-grid">
+
+
+          <!-- NAME -->
+
+          <div class="form-group">
+
+            <label>
+              Medicine Name *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newMedicine.name"
+              placeholder="e.g. Paracetamol 500mg"
+            />
+
+          </div>
+
+
+          <!-- CATEGORY -->
+
+          <div class="form-group">
+
+            <label>
+              Category
+            </label>
+
+            <select
+              [(ngModel)]="newMedicine.category"
+            >
+
+              <option value="Tablet">
+                Tablet
+              </option>
+
+              <option value="Capsule">
+                Capsule
+              </option>
+
+              <option value="Injection">
+                Injection
+              </option>
+
+              <option value="Syrup">
+                Syrup
+              </option>
+
+              <option value="Inhaler">
+                Inhaler
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- MANUFACTURER -->
+
+          <div class="form-group">
+
+            <label>
+              Manufacturer *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newMedicine.manufacturer"
+              placeholder="e.g. Cipla"
+            />
+
+          </div>
+
+
+          <!-- BATCH -->
+
+          <div class="form-group">
+
+            <label>
+              Batch Number *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newMedicine.batchNumber"
+              placeholder="e.g. BATCH-123"
+            />
+
+          </div>
+
+
+          <!-- EXPIRY -->
+
+          <div class="form-group">
+
+            <label>
+              Expiry Date *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newMedicine.expiryDate"
+              placeholder="e.g. Dec 2027"
+            />
+
+          </div>
+
+
+          <!-- QUANTITY -->
+
+          <div class="form-group">
+
+            <label>
+              Quantity
+            </label>
+
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="newMedicine.quantity"
+              placeholder="e.g. 100"
+            />
+
+          </div>
+
+
+          <!-- REORDER LEVEL -->
+
+          <div class="form-group">
+
+            <label>
+              Reorder Level
+            </label>
+
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="newMedicine.reorderLevel"
+              placeholder="e.g. 20"
+            />
+
+          </div>
+
+
+          <!-- PRICE -->
+
+          <div class="form-group">
+
+            <label>
+              Price (₹)
+            </label>
+
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              [(ngModel)]="newMedicine.price"
+              placeholder="e.g. 25.50"
+            />
+
+          </div>
+
+
+          <!-- SUPPLIER -->
+
+          <div class="form-group full-width">
+
+            <label>
+              Supplier *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newMedicine.supplier"
+              placeholder="e.g. MedPlus Suppliers"
+            />
+
+          </div>
+
+        </div>
+
+
+        <!-- MODAL FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeAddMedicine()"
+          >
+            Cancel
+          </button>
+
+
+          <button
+            type="button"
+            class="save-button"
+            (click)="addMedicine()"
+          >
+            + Add Medicine
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

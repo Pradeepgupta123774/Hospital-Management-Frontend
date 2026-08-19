@@ -1,0 +1,857 @@
+<div class="appointments-page">
+
+
+  <!-- =====================================================
+       PAGE HEADER
+  ====================================================== -->
+
+  <div class="page-header">
+
+    <div>
+
+      <div class="breadcrumb">
+        Dashboard
+        <span>›</span>
+        Appointments
+      </div>
+
+      <h1>
+        Appointments
+      </h1>
+
+      <p>
+        Manage hospital appointments and schedules
+      </p>
+
+    </div>
+
+
+    <button
+      class="add-button"
+      (click)="openAddAppointment()"
+    >
+
+      <span class="plus">
+        +
+      </span>
+
+      New Appointment
+
+    </button>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       STAT CARDS
+  ====================================================== -->
+
+  <div class="appointment-stats">
+
+
+    <!-- TODAY -->
+
+    <div class="small-stat">
+
+      <div class="small-stat-icon blue">
+        ▣
+      </div>
+
+      <div>
+
+        <span>
+          Today's Appointments
+        </span>
+
+        <strong>
+          {{ appointments.length }}
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <!-- CONFIRMED -->
+
+    <div class="small-stat">
+
+      <div class="small-stat-icon green">
+        ✓
+      </div>
+
+      <div>
+
+        <span>
+          Confirmed
+        </span>
+
+        <strong>
+          {{
+            appointments
+              .filter(a => a.status === 'Confirmed')
+              .length
+          }}
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <!-- PENDING -->
+
+    <div class="small-stat">
+
+      <div class="small-stat-icon orange">
+        ◷
+      </div>
+
+      <div>
+
+        <span>
+          Pending
+        </span>
+
+        <strong>
+          {{
+            appointments
+              .filter(a => a.status === 'Pending')
+              .length
+          }}
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <!-- COMPLETED -->
+
+    <div class="small-stat">
+
+      <div class="small-stat-icon purple">
+        ✓
+      </div>
+
+      <div>
+
+        <span>
+          Completed
+        </span>
+
+        <strong>
+          {{
+            appointments
+              .filter(a => a.status === 'Completed')
+              .length
+          }}
+        </strong>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       FILTER SECTION
+  ====================================================== -->
+
+  <div class="filter-card">
+
+    <div class="search-container">
+
+      <span class="search-icon">
+        ⌕
+      </span>
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search patient, doctor, ID..."
+      />
+
+    </div>
+
+
+    <select
+      [(ngModel)]="selectedStatus"
+    >
+
+      <option value="All">
+        All Status
+      </option>
+
+      <option value="Confirmed">
+        Confirmed
+      </option>
+
+      <option value="Pending">
+        Pending
+      </option>
+
+      <option value="Completed">
+        Completed
+      </option>
+
+      <option value="Cancelled">
+        Cancelled
+      </option>
+
+    </select>
+
+
+    <select
+      [(ngModel)]="selectedDepartment"
+    >
+
+      <option value="All">
+        All Departments
+      </option>
+
+      <option value="Cardiology">
+        Cardiology
+      </option>
+
+      <option value="Gynecology">
+        Gynecology
+      </option>
+
+      <option value="Orthopedics">
+        Orthopedics
+      </option>
+
+      <option value="General Medicine">
+        General Medicine
+      </option>
+
+      <option value="Pediatrics">
+        Pediatrics
+      </option>
+
+    </select>
+
+
+    <input
+      type="date"
+      [(ngModel)]="selectedDate"
+    />
+
+
+    <button
+      class="clear-button"
+      (click)="clearFilters()"
+    >
+      Clear
+    </button>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       APPOINTMENT TABLE
+  ====================================================== -->
+
+  <div class="appointment-card">
+
+
+    <!-- TABLE HEADER -->
+
+    <div class="appointment-card-header">
+
+      <div>
+
+        <h2>
+          Appointment List
+        </h2>
+
+        <span>
+          {{ filteredAppointments.length }}
+          appointments found
+        </span>
+
+      </div>
+
+
+      <button class="export-button">
+        ↓ Export
+      </button>
+
+    </div>
+
+
+
+    <!-- TABLE -->
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              TIME
+            </th>
+
+            <th>
+              PATIENT
+            </th>
+
+            <th>
+              DOCTOR
+            </th>
+
+            <th>
+              DEPARTMENT
+            </th>
+
+            <th>
+              TYPE
+            </th>
+
+            <th>
+              STATUS
+            </th>
+
+            <th>
+              ACTION
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          @for (
+            appointment of filteredAppointments;
+            track appointment.id
+          ) {
+
+            <tr>
+
+
+              <!-- TIME -->
+
+              <td>
+
+                <div class="time-cell">
+
+                  <strong>
+                    {{ appointment.time }}
+                  </strong>
+
+                  <span>
+                    {{ appointment.date }}
+                  </span>
+
+                </div>
+
+              </td>
+
+
+
+              <!-- PATIENT -->
+
+              <td>
+
+                <div class="patient-cell">
+
+                  <div class="patient-avatar">
+
+                    {{ appointment.patient.charAt(0) }}
+
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      {{ appointment.patient }}
+                    </strong>
+
+                    <span>
+                      {{ appointment.patientId }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+
+
+              <!-- DOCTOR -->
+
+              <td>
+
+                <div class="doctor-cell">
+
+                  <div class="doctor-avatar">
+                    ⚕
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      {{ appointment.doctor }}
+                    </strong>
+
+                    <span>
+                      {{ appointment.phone }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+
+
+              <!-- DEPARTMENT -->
+
+              <td>
+
+                <span class="department-badge">
+
+                  {{ appointment.department }}
+
+                </span>
+
+              </td>
+
+
+
+              <!-- TYPE -->
+
+              <td>
+
+                <span class="type-text">
+
+                  {{ appointment.type }}
+
+                </span>
+
+              </td>
+
+
+
+              <!-- STATUS -->
+
+              <td>
+
+                <span
+                  class="status-badge"
+                  [class.confirmed]="
+                    appointment.status === 'Confirmed'
+                  "
+                  [class.pending]="
+                    appointment.status === 'Pending'
+                  "
+                  [class.completed]="
+                    appointment.status === 'Completed'
+                  "
+                  [class.cancelled]="
+                    appointment.status === 'Cancelled'
+                  "
+                >
+
+                  <span class="status-dot"></span>
+
+                  {{ appointment.status }}
+
+                </span>
+
+              </td>
+
+
+
+              <!-- ACTION -->
+
+              <td>
+
+                <div class="action-buttons">
+
+                  <button
+                    title="View"
+                    (click)="viewAppointment(appointment)"
+                  >
+                    👁
+                  </button>
+
+                  <button
+                    title="Edit"
+                    (click)="editAppointment(appointment)"
+                  >
+                    ✎
+                  </button>
+
+                  <button
+                    title="Cancel"
+                    class="delete-action"
+                    (click)="cancelAppointment(appointment)"
+                  >
+                    ⋮
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+          <!-- EMPTY -->
+
+          @if (
+            filteredAppointments.length === 0
+          ) {
+
+            <tr>
+
+              <td
+                colspan="7"
+                class="empty-row"
+              >
+
+                <div class="empty-state">
+
+                  <div>
+                    📅
+                  </div>
+
+                  <h3>
+                    No appointments found
+                  </h3>
+
+                  <p>
+                    Try changing your search or filters.
+                  </p>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       NEW APPOINTMENT MODAL
+  ====================================================== -->
+
+  @if (showModal) {
+
+    <div
+      class="modal-overlay"
+      (click)="closeModal()"
+    >
+
+      <div
+        class="appointment-modal"
+        (click)="$event.stopPropagation()"
+      >
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+          <div>
+
+            <h2>
+              New Appointment
+            </h2>
+
+            <p>
+              Create a new patient appointment
+            </p>
+
+          </div>
+
+          <button
+            class="close-button"
+            (click)="closeModal()"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form
+          (ngSubmit)="addAppointment()"
+        >
+
+
+          <div class="form-grid">
+
+
+            <!-- PATIENT -->
+
+            <div class="form-group">
+
+              <label>
+                Patient Name
+                <span>*</span>
+              </label>
+
+              <input
+                type="text"
+                name="patient"
+                [(ngModel)]="newAppointment.patient"
+                placeholder="Enter patient name"
+              />
+
+            </div>
+
+
+            <!-- PATIENT ID -->
+
+            <div class="form-group">
+
+              <label>
+                Patient ID
+              </label>
+
+              <input
+                type="text"
+                name="patientId"
+                [(ngModel)]="newAppointment.patientId"
+                placeholder="PT00126"
+              />
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="form-group">
+
+              <label>
+                Phone Number
+              </label>
+
+              <input
+                type="text"
+                name="phone"
+                [(ngModel)]="newAppointment.phone"
+                placeholder="Enter phone number"
+              />
+
+            </div>
+
+
+            <!-- DOCTOR -->
+
+            <div class="form-group">
+
+              <label>
+                Doctor
+                <span>*</span>
+              </label>
+
+              <select
+                name="doctor"
+                [(ngModel)]="newAppointment.doctor"
+              >
+
+                <option value="">
+                  Select Doctor
+                </option>
+
+                <option>
+                  Dr. Rajesh Sharma
+                </option>
+
+                <option>
+                  Dr. Priya Verma
+                </option>
+
+                <option>
+                  Dr. Anil Patel
+                </option>
+
+                <option>
+                  Dr. Neha Gupta
+                </option>
+
+                <option>
+                  Dr. Sandeep Kumar
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <!-- DEPARTMENT -->
+
+            <div class="form-group">
+
+              <label>
+                Department
+                <span>*</span>
+              </label>
+
+              <select
+                name="department"
+                [(ngModel)]="newAppointment.department"
+              >
+
+                <option value="">
+                  Select Department
+                </option>
+
+                <option>
+                  Cardiology
+                </option>
+
+                <option>
+                  Gynecology
+                </option>
+
+                <option>
+                  Orthopedics
+                </option>
+
+                <option>
+                  General Medicine
+                </option>
+
+                <option>
+                  Pediatrics
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <!-- TYPE -->
+
+            <div class="form-group">
+
+              <label>
+                Appointment Type
+              </label>
+
+              <select
+                name="type"
+                [(ngModel)]="newAppointment.type"
+              >
+
+                <option>
+                  Consultation
+                </option>
+
+                <option>
+                  Follow-up
+                </option>
+
+                <option>
+                  New Visit
+                </option>
+
+                <option>
+                  Emergency
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="form-group">
+
+              <label>
+                Appointment Date
+                <span>*</span>
+              </label>
+
+              <input
+                type="date"
+                name="date"
+                [(ngModel)]="newAppointment.date"
+              />
+
+            </div>
+
+
+            <!-- TIME -->
+
+            <div class="form-group">
+
+              <label>
+                Appointment Time
+                <span>*</span>
+              </label>
+
+              <input
+                type="time"
+                name="time"
+                [(ngModel)]="newAppointment.time"
+              />
+
+            </div>
+
+          </div>
+
+
+
+          <!-- MODAL FOOTER -->
+
+          <div class="modal-footer">
+
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="closeModal()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="save-button"
+            >
+              Create Appointment
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

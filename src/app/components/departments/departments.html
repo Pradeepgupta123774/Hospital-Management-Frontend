@@ -1,0 +1,814 @@
+<div class="departments-page">
+
+  <!-- =====================================================
+       PAGE HEADER
+       ===================================================== -->
+
+  <div class="page-header">
+
+    <div class="header-content">
+
+      <div class="breadcrumb">
+        Dashboard
+        <span>›</span>
+        Departments
+      </div>
+
+      <h1>
+        Departments
+      </h1>
+
+      <p>
+        Manage hospital departments, staff, beds and patient information.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="add-department-btn"
+      (click)="openAddDepartment()"
+    >
+
+      <span class="btn-icon">
+        +
+      </span>
+
+      Add Department
+
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       STATISTICS
+       ===================================================== -->
+
+  <div class="stats-grid">
+
+
+    <!-- TOTAL DEPARTMENTS -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon blue">
+        🏥
+      </div>
+
+      <div class="stat-info">
+
+        <div class="stat-label">
+          Total Departments
+        </div>
+
+        <div class="stat-value">
+          {{ departments.length }}
+        </div>
+
+        <div class="stat-subtext">
+          Hospital departments
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ACTIVE DEPARTMENTS -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon green">
+        ✓
+      </div>
+
+      <div class="stat-info">
+
+        <div class="stat-label">
+          Active Departments
+        </div>
+
+        <div class="stat-value">
+          {{
+            departments.filter(
+              d => d.status === 'Active'
+            ).length
+          }}
+        </div>
+
+        <div class="stat-subtext">
+          Currently operational
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- TOTAL BEDS -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon purple">
+        🛏
+      </div>
+
+      <div class="stat-info">
+
+        <div class="stat-label">
+          Total Beds
+        </div>
+
+        <div class="stat-value">
+          {{
+            departments.reduce(
+              (total, d) => total + d.totalBeds,
+              0
+            )
+          }}
+        </div>
+
+        <div class="stat-subtext">
+          Across all departments
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- TODAY'S PATIENTS -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon orange">
+        👥
+      </div>
+
+      <div class="stat-info">
+
+        <div class="stat-label">
+          Today's Patients
+        </div>
+
+        <div class="stat-value">
+          {{
+            departments.reduce(
+              (total, d) => total + d.patientsToday,
+              0
+            )
+          }}
+        </div>
+
+        <div class="stat-subtext">
+          Patient visits today
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       FILTER / SEARCH BAR
+       ===================================================== -->
+
+  <div class="filter-card">
+
+    <div class="search-wrapper">
+
+      <span class="search-icon">
+        ⌕
+      </span>
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search department, ID or department head..."
+      />
+
+      @if (searchText) {
+
+        <button
+          type="button"
+          class="clear-search"
+          (click)="searchText = ''"
+        >
+          ×
+        </button>
+
+      }
+
+    </div>
+
+
+    <div class="filter-wrapper">
+
+      <label>
+        Status
+      </label>
+
+      <select
+        [(ngModel)]="selectedStatus"
+      >
+
+        <option value="ALL">
+          All Departments
+        </option>
+
+        <option value="Active">
+          Active
+        </option>
+
+        <option value="Inactive">
+          Inactive
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       DEPARTMENT LIST
+       ===================================================== -->
+
+  <div class="department-section">
+
+    <div class="section-header">
+
+      <div>
+
+        <h2>
+          Hospital Departments
+        </h2>
+
+        <p>
+          Showing
+          {{ filteredDepartments.length }}
+          of
+          {{ departments.length }}
+          departments
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         DEPARTMENT GRID
+         =================================================== -->
+
+    @if (filteredDepartments.length > 0) {
+
+      <div class="department-grid">
+
+        @for (
+          department of filteredDepartments;
+          track department.id
+        ) {
+
+          <div class="department-card">
+
+
+            <!-- CARD HEADER -->
+
+            <div class="department-card-header">
+
+              <div class="department-title-area">
+
+                <div class="department-icon">
+                  🏥
+                </div>
+
+                <div>
+
+                  <h3>
+                    {{ department.name }}
+                  </h3>
+
+                  <span class="department-id">
+                    {{ department.departmentId }}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <span
+                class="status-badge"
+                [class.active]="department.status === 'Active'"
+                [class.inactive]="department.status === 'Inactive'"
+              >
+
+                <span class="status-dot"></span>
+
+                {{ department.status }}
+
+              </span>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="department-description">
+
+              {{ department.description }}
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="department-info">
+
+
+              <!-- HEAD -->
+
+              <div class="info-row">
+
+                <span class="info-icon">
+                  ⚕
+                </span>
+
+                <div>
+
+                  <span class="info-label">
+                    Department Head
+                  </span>
+
+                  <strong>
+                    {{ department.head }}
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <!-- LOCATION -->
+
+              <div class="info-row">
+
+                <span class="info-icon">
+                  📍
+                </span>
+
+                <div>
+
+                  <span class="info-label">
+                    Location
+                  </span>
+
+                  <strong>
+                    {{ department.location }}
+                  </strong>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 DEPARTMENT METRICS
+                 ================================================= -->
+
+            <div class="metrics-grid">
+
+
+              <!-- STAFF -->
+
+              <div class="metric">
+
+                <span class="metric-icon">
+                  👨‍⚕️
+                </span>
+
+                <div>
+
+                  <span class="metric-label">
+                    Staff
+                  </span>
+
+                  <strong>
+                    {{ department.totalStaff }}
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <!-- BEDS -->
+
+              <div class="metric">
+
+                <span class="metric-icon">
+                  🛏
+                </span>
+
+                <div>
+
+                  <span class="metric-label">
+                    Beds
+                  </span>
+
+                  <strong>
+                    {{ department.totalBeds }}
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <!-- OCCUPIED -->
+
+              <div class="metric">
+
+                <span class="metric-icon">
+                  🔴
+                </span>
+
+                <div>
+
+                  <span class="metric-label">
+                    Occupied
+                  </span>
+
+                  <strong>
+                    {{ department.occupiedBeds }}
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <!-- PATIENTS -->
+
+              <div class="metric">
+
+                <span class="metric-icon">
+                  👥
+                </span>
+
+                <div>
+
+                  <span class="metric-label">
+                    Today
+                  </span>
+
+                  <strong>
+                    {{ department.patientsToday }}
+                  </strong>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 BED OCCUPANCY
+                 ================================================= -->
+
+            <div class="occupancy-section">
+
+              <div class="occupancy-header">
+
+                <span>
+                  Bed Occupancy
+                </span>
+
+                <strong>
+                  {{
+                    department.totalBeds > 0
+                      ? (
+                          department.occupiedBeds /
+                          department.totalBeds *
+                          100
+                        ).toFixed(0)
+                      : 0
+                  }}%
+                </strong>
+
+              </div>
+
+
+              <div class="progress-bar">
+
+                <div
+                  class="progress-fill"
+                  [style.width.%]="
+                    department.totalBeds > 0
+                      ? (
+                          department.occupiedBeds /
+                          department.totalBeds *
+                          100
+                        )
+                      : 0
+                  "
+                ></div>
+
+              </div>
+
+              <div class="occupancy-text">
+
+                {{ department.occupiedBeds }}
+                occupied out of
+                {{ department.totalBeds }}
+                beds
+
+              </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ACTIONS
+                 ================================================= -->
+
+            <div class="department-actions">
+
+              <button
+                type="button"
+                class="action-btn view-btn"
+                (click)="viewDepartment(department)"
+              >
+                👁
+                View
+              </button>
+
+
+              <button
+                type="button"
+                class="action-btn edit-btn"
+                (click)="editDepartment(department)"
+              >
+                ✏
+                Edit
+              </button>
+
+
+              <button
+                type="button"
+                class="action-btn delete-btn"
+                (click)="deleteDepartment(department)"
+              >
+                🗑
+                Delete
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+
+    <!-- =====================================================
+         NO RESULTS
+         ===================================================== -->
+
+    @if (filteredDepartments.length === 0) {
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+          🏥
+        </div>
+
+        <h3>
+          No departments found
+        </h3>
+
+        <p>
+          Try changing your search or status filter.
+        </p>
+
+        <button
+          type="button"
+          class="reset-btn"
+          (click)="searchText = ''; selectedStatus = 'ALL'"
+        >
+          Reset Filters
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- =====================================================
+       ADD DEPARTMENT MODAL
+       ===================================================== -->
+
+  @if (showAddDepartment) {
+
+    <div
+      class="modal-overlay"
+      (click)="closeAddDepartment()"
+    >
+
+      <div
+        class="department-modal"
+        (click)="$event.stopPropagation()"
+      >
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+          <div>
+
+            <h2>
+              Add New Department
+            </h2>
+
+            <p>
+              Enter department information below.
+            </p>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="modal-close"
+            (click)="closeAddDepartment()"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+        <!-- MODAL BODY -->
+
+        <div class="modal-body">
+
+
+          <!-- NAME -->
+
+          <div class="form-group">
+
+            <label>
+              Department Name
+              <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newDepartment.name"
+              placeholder="e.g. Cardiology"
+            />
+
+          </div>
+
+
+          <!-- DESCRIPTION -->
+
+          <div class="form-group">
+
+            <label>
+              Description
+              <span>*</span>
+            </label>
+
+            <textarea
+              [(ngModel)]="newDepartment.description"
+              rows="3"
+              placeholder="Enter department description..."
+            ></textarea>
+
+          </div>
+
+
+          <!-- HEAD -->
+
+          <div class="form-group">
+
+            <label>
+              Department Head
+              <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newDepartment.head"
+              placeholder="e.g. Dr. Amit Sharma"
+            />
+
+          </div>
+
+
+          <!-- LOCATION -->
+
+          <div class="form-group">
+
+            <label>
+              Location
+              <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newDepartment.location"
+              placeholder="e.g. Block A - 2nd Floor"
+            />
+
+          </div>
+
+
+          <!-- STAFF + BEDS -->
+
+          <div class="form-row">
+
+
+            <div class="form-group">
+
+              <label>
+                Total Staff
+              </label>
+
+              <input
+                type="number"
+                min="0"
+                [(ngModel)]="newDepartment.totalStaff"
+                placeholder="0"
+              />
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label>
+                Total Beds
+              </label>
+
+              <input
+                type="number"
+                min="0"
+                [(ngModel)]="newDepartment.totalBeds"
+                placeholder="0"
+              />
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- MODAL FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="closeAddDepartment()"
+          >
+            Cancel
+          </button>
+
+
+          <button
+            type="button"
+            class="save-btn"
+            (click)="addDepartment()"
+          >
+            ✓
+            Add Department
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

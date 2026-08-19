@@ -1,0 +1,923 @@
+<div class="billing-page">
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+
+  <div class="page-header">
+
+    <div>
+
+      <div class="breadcrumb">
+        <span>Dashboard</span>
+        <span>›</span>
+        <span>Billing</span>
+      </div>
+
+      <h1>
+        Billing
+      </h1>
+
+      <p>
+        Manage invoices, payments and hospital revenue.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="add-invoice-button"
+      (click)="openAddInvoice()"
+    >
+
+      <span>
+        +
+      </span>
+
+      Create Invoice
+
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       STATISTICS
+       ===================================================== -->
+
+  <div class="stats-grid">
+
+
+    <!-- TOTAL INVOICES -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon blue">
+        🧾
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Total Invoices
+        </div>
+
+        <div class="stat-number">
+          {{ totalInvoices }}
+        </div>
+
+        <div class="stat-description">
+          Generated invoices
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- REVENUE -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon green">
+        ₹
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Collected Revenue
+        </div>
+
+        <div class="stat-number revenue">
+          ₹{{ totalRevenue.toLocaleString('en-IN') }}
+        </div>
+
+        <div class="stat-description">
+          Total payments received
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- PENDING -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon orange">
+        ⏱
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Pending Amount
+        </div>
+
+        <div class="stat-number">
+          ₹{{ pendingAmount.toLocaleString('en-IN') }}
+        </div>
+
+        <div class="stat-description">
+          Amount to be collected
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- PAID -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon purple">
+        ✓
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Paid Invoices
+        </div>
+
+        <div class="stat-number">
+          {{ paidInvoices }}
+        </div>
+
+        <div class="stat-description">
+          Fully paid invoices
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- PENDING INVOICES -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon red">
+        !
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Pending Invoices
+        </div>
+
+        <div class="stat-number">
+          {{ pendingInvoices }}
+        </div>
+
+        <div class="stat-description">
+          Pending or partially paid
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       SEARCH / FILTER
+       ===================================================== -->
+
+  <div class="filter-card">
+
+
+    <!-- SEARCH -->
+
+    <div class="search-wrapper">
+
+      <span>
+        ⌕
+      </span>
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search invoice, patient, service or doctor..."
+      />
+
+    </div>
+
+
+    <!-- STATUS -->
+
+    <select
+      class="filter-select"
+      [(ngModel)]="selectedStatus"
+    >
+
+      <option value="ALL">
+        All Status
+      </option>
+
+      <option value="Paid">
+        Paid
+      </option>
+
+      <option value="Pending">
+        Pending
+      </option>
+
+      <option value="Partially Paid">
+        Partially Paid
+      </option>
+
+      <option value="Cancelled">
+        Cancelled
+      </option>
+
+    </select>
+
+
+    <!-- DEPARTMENT -->
+
+    <select
+      class="filter-select"
+      [(ngModel)]="selectedDepartment"
+    >
+
+      <option value="ALL">
+        All Departments
+      </option>
+
+      <option value="Cardiology">
+        Cardiology
+      </option>
+
+      <option value="General Medicine">
+        General Medicine
+      </option>
+
+      <option value="Orthopedics">
+        Orthopedics
+      </option>
+
+      <option value="Gynecology">
+        Gynecology
+      </option>
+
+      <option value="Pediatrics">
+        Pediatrics
+      </option>
+
+      <option value="Emergency">
+        Emergency
+      </option>
+
+      <option value="Neurology">
+        Neurology
+      </option>
+
+      <option value="ENT">
+        ENT
+      </option>
+
+      <option value="Laboratory">
+        Laboratory
+      </option>
+
+      <option value="Pharmacy">
+        Pharmacy
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <!-- =====================================================
+       INVOICE TABLE
+       ===================================================== -->
+
+  <div class="invoice-card">
+
+
+    <div class="card-header">
+
+      <div>
+
+        <h2>
+          Invoices
+        </h2>
+
+        <p>
+          {{ filteredInvoices.length }}
+          invoices found
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Invoice
+            </th>
+
+            <th>
+              Patient
+            </th>
+
+            <th>
+              Service
+            </th>
+
+            <th>
+              Doctor
+            </th>
+
+            <th>
+              Invoice Date
+            </th>
+
+            <th>
+              Total
+            </th>
+
+            <th>
+              Paid
+            </th>
+
+            <th>
+              Due
+            </th>
+
+            <th>
+              Status
+            </th>
+
+            <th>
+              Action
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          @for (
+            invoice of filteredInvoices;
+            track invoice.id
+          ) {
+
+            <tr>
+
+
+              <!-- INVOICE -->
+
+              <td>
+
+                <div class="invoice-info">
+
+                  <div class="invoice-icon">
+                    🧾
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      {{ invoice.invoiceId }}
+                    </strong>
+
+                    <span>
+                      {{ invoice.department }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+
+              <!-- PATIENT -->
+
+              <td>
+
+                <div class="patient-info">
+
+                  <strong>
+                    {{ invoice.patientName }}
+                  </strong>
+
+                  <span>
+                    {{ invoice.patientId }}
+                  </span>
+
+                </div>
+
+              </td>
+
+
+              <!-- SERVICE -->
+
+              <td>
+
+                <div class="service-name">
+                  {{ invoice.service }}
+                </div>
+
+              </td>
+
+
+              <!-- DOCTOR -->
+
+              <td>
+
+                <div class="doctor-name">
+                  {{ invoice.doctor }}
+                </div>
+
+              </td>
+
+
+              <!-- DATE -->
+
+              <td>
+
+                <span class="invoice-date">
+                  {{ invoice.invoiceDate }}
+                </span>
+
+              </td>
+
+
+              <!-- TOTAL -->
+
+              <td>
+
+                <strong class="amount">
+                  ₹{{ invoice.amount.toLocaleString('en-IN') }}
+                </strong>
+
+              </td>
+
+
+              <!-- PAID -->
+
+              <td>
+
+                <strong class="paid-amount">
+                  ₹{{ invoice.paidAmount.toLocaleString('en-IN') }}
+                </strong>
+
+              </td>
+
+
+              <!-- DUE -->
+
+              <td>
+
+                <strong
+                  class="due-amount"
+                  [class.no-due]="
+                    invoice.amount - invoice.paidAmount === 0
+                  "
+                >
+
+                  ₹{{
+                    (
+                      invoice.amount -
+                      invoice.paidAmount
+                    ).toLocaleString('en-IN')
+                  }}
+
+                </strong>
+
+              </td>
+
+
+              <!-- STATUS -->
+
+              <td>
+
+                <span
+                  class="status-badge"
+
+                  [class.paid]="
+                    invoice.status === 'Paid'
+                  "
+
+                  [class.pending]="
+                    invoice.status === 'Pending'
+                  "
+
+                  [class.partial]="
+                    invoice.status === 'Partially Paid'
+                  "
+
+                  [class.cancelled]="
+                    invoice.status === 'Cancelled'
+                  "
+                >
+
+                  <span class="status-dot"></span>
+
+                  {{ invoice.status }}
+
+                </span>
+
+              </td>
+
+
+              <!-- ACTION -->
+
+              <td>
+
+                <div class="action-buttons">
+
+
+                  <button
+                    type="button"
+                    class="view-action"
+                    title="View Invoice"
+                    (click)="viewInvoice(invoice)"
+                  >
+                    👁
+                  </button>
+
+
+                  @if (
+                    invoice.status === 'Pending' ||
+                    invoice.status === 'Partially Paid'
+                  ) {
+
+                    <button
+                      type="button"
+                      class="payment-action"
+                      title="Record Payment"
+                      (click)="recordPayment(invoice)"
+                    >
+                      Pay
+                    </button>
+
+                  }
+
+
+                  <button
+                    type="button"
+                    class="delete-action"
+                    title="Delete Invoice"
+                    (click)="deleteInvoice(invoice)"
+                  >
+                    🗑
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+          @if (
+            filteredInvoices.length === 0
+          ) {
+
+            <tr>
+
+              <td
+                colspan="10"
+                class="empty-state"
+              >
+
+                <div class="empty-icon">
+                  🧾
+                </div>
+
+                <strong>
+                  No invoices found
+                </strong>
+
+                <span>
+                  Try changing your search or filters.
+                </span>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       CREATE INVOICE MODAL
+       ===================================================== -->
+
+  @if (showAddInvoice) {
+
+    <div
+      class="modal-overlay"
+      (click)="closeAddInvoice()"
+    >
+
+      <div
+        class="modal"
+        (click)="$event.stopPropagation()"
+      >
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+          <div>
+
+            <h2>
+              Create New Invoice
+            </h2>
+
+            <p>
+              Enter patient and billing information.
+            </p>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeAddInvoice()"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <div class="form-grid">
+
+
+          <!-- PATIENT -->
+
+          <div class="form-group">
+
+            <label>
+              Patient Name *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newInvoice.patientName"
+              placeholder="e.g. Rahul Kumar"
+            />
+
+          </div>
+
+
+          <!-- PATIENT ID -->
+
+          <div class="form-group">
+
+            <label>
+              Patient ID *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newInvoice.patientId"
+              placeholder="e.g. PID-1011"
+            />
+
+          </div>
+
+
+          <!-- SERVICE -->
+
+          <div class="form-group">
+
+            <label>
+              Service *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newInvoice.service"
+              placeholder="e.g. Doctor Consultation"
+            />
+
+          </div>
+
+
+          <!-- DEPARTMENT -->
+
+          <div class="form-group">
+
+            <label>
+              Department
+            </label>
+
+            <select
+              [(ngModel)]="newInvoice.department"
+            >
+
+              <option value="General Medicine">
+                General Medicine
+              </option>
+
+              <option value="Cardiology">
+                Cardiology
+              </option>
+
+              <option value="Orthopedics">
+                Orthopedics
+              </option>
+
+              <option value="Gynecology">
+                Gynecology
+              </option>
+
+              <option value="Pediatrics">
+                Pediatrics
+              </option>
+
+              <option value="Emergency">
+                Emergency
+              </option>
+
+              <option value="Neurology">
+                Neurology
+              </option>
+
+              <option value="ENT">
+                ENT
+              </option>
+
+              <option value="Laboratory">
+                Laboratory
+              </option>
+
+              <option value="Pharmacy">
+                Pharmacy
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- DOCTOR -->
+
+          <div class="form-group">
+
+            <label>
+              Doctor *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newInvoice.doctor"
+              placeholder="e.g. Dr. Amit Sharma"
+            />
+
+          </div>
+
+
+          <!-- PAYMENT METHOD -->
+
+          <div class="form-group">
+
+            <label>
+              Payment Method
+            </label>
+
+            <select
+              [(ngModel)]="newInvoice.paymentMethod"
+            >
+
+              <option value="Cash">
+                Cash
+              </option>
+
+              <option value="UPI">
+                UPI
+              </option>
+
+              <option value="Card">
+                Card
+              </option>
+
+              <option value="Bank Transfer">
+                Bank Transfer
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- INVOICE DATE -->
+
+          <div class="form-group">
+
+            <label>
+              Invoice Date *
+            </label>
+
+            <input
+              type="date"
+              [(ngModel)]="newInvoice.invoiceDate"
+            />
+
+          </div>
+
+
+          <!-- DUE DATE -->
+
+          <div class="form-group">
+
+            <label>
+              Due Date *
+            </label>
+
+            <input
+              type="date"
+              [(ngModel)]="newInvoice.dueDate"
+            />
+
+          </div>
+
+
+          <!-- AMOUNT -->
+
+          <div class="form-group full-width">
+
+            <label>
+              Total Amount (₹)
+            </label>
+
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              [(ngModel)]="newInvoice.amount"
+              placeholder="e.g. 2500"
+            />
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeAddInvoice()"
+          >
+            Cancel
+          </button>
+
+
+          <button
+            type="button"
+            class="save-button"
+            (click)="addInvoice()"
+          >
+            + Create Invoice
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

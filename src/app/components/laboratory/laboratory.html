@@ -1,0 +1,925 @@
+<div class="laboratory-page">
+
+  <!-- =====================================================
+       PAGE HEADER
+       ===================================================== -->
+
+  <div class="page-header">
+
+    <div class="header-content">
+
+      <div class="breadcrumb">
+
+        <span>Dashboard</span>
+
+        <span class="separator">›</span>
+
+        <span>Laboratory</span>
+
+      </div>
+
+      <h1>
+        Laboratory
+      </h1>
+
+      <p>
+        Manage laboratory tests, samples, results and reports.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="add-test-button"
+      (click)="openAddTest()"
+    >
+
+      <span class="plus-icon">
+        +
+      </span>
+
+      New Lab Test
+
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       STATISTICS
+       ===================================================== -->
+
+  <div class="stats-grid">
+
+
+    <!-- TOTAL TESTS -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon blue">
+        🧪
+      </div>
+
+      <div class="stat-content">
+
+        <div class="stat-title">
+          Total Tests
+        </div>
+
+        <div class="stat-number">
+          {{ totalTests }}
+        </div>
+
+        <div class="stat-description">
+          Laboratory tests
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- PENDING -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon orange">
+        ⏱
+      </div>
+
+      <div class="stat-content">
+
+        <div class="stat-title">
+          Pending
+        </div>
+
+        <div class="stat-number">
+          {{ pendingTests }}
+        </div>
+
+        <div class="stat-description">
+          Awaiting processing
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- IN PROGRESS -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon purple">
+        ⚙
+      </div>
+
+      <div class="stat-content">
+
+        <div class="stat-title">
+          In Progress
+        </div>
+
+        <div class="stat-number">
+          {{ inProgressTests }}
+        </div>
+
+        <div class="stat-description">
+          Currently processing
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- COMPLETED -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon green">
+        ✓
+      </div>
+
+      <div class="stat-content">
+
+        <div class="stat-title">
+          Completed
+        </div>
+
+        <div class="stat-number">
+          {{ completedTests }}
+        </div>
+
+        <div class="stat-description">
+          Reports completed
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- CANCELLED -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon red">
+        !
+      </div>
+
+      <div class="stat-content">
+
+        <div class="stat-title">
+          Cancelled
+        </div>
+
+        <div class="stat-number">
+          {{ cancelledTests }}
+        </div>
+
+        <div class="stat-description">
+          Cancelled tests
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       SEARCH & FILTER
+       ===================================================== -->
+
+  <div class="filter-card">
+
+
+    <!-- SEARCH -->
+
+    <div class="search-wrapper">
+
+      <span class="search-icon">
+        ⌕
+      </span>
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search patient, test, ID or doctor..."
+      />
+
+    </div>
+
+
+    <!-- STATUS -->
+
+    <select
+      class="filter-select"
+      [(ngModel)]="selectedStatus"
+    >
+
+      <option value="ALL">
+        All Status
+      </option>
+
+      <option value="Pending">
+        Pending
+      </option>
+
+      <option value="In Progress">
+        In Progress
+      </option>
+
+      <option value="Completed">
+        Completed
+      </option>
+
+      <option value="Cancelled">
+        Cancelled
+      </option>
+
+    </select>
+
+
+    <!-- CATEGORY -->
+
+    <select
+      class="filter-select"
+      [(ngModel)]="selectedCategory"
+    >
+
+      <option value="ALL">
+        All Categories
+      </option>
+
+      <option value="Hematology">
+        Hematology
+      </option>
+
+      <option value="Biochemistry">
+        Biochemistry
+      </option>
+
+      <option value="Pathology">
+        Pathology
+      </option>
+
+      <option value="Radiology">
+        Radiology
+      </option>
+
+      <option value="Hormones">
+        Hormones
+      </option>
+
+      <option value="Cardiology">
+        Cardiology
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <!-- =====================================================
+       LABORATORY TEST CARD
+       ===================================================== -->
+
+  <div class="test-card">
+
+
+    <!-- CARD HEADER -->
+
+    <div class="card-header">
+
+      <div>
+
+        <h2>
+          Laboratory Tests
+        </h2>
+
+        <p>
+          {{ filteredTests.length }} tests found
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         TABLE
+         =================================================== -->
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Test ID
+            </th>
+
+            <th>
+              Patient
+            </th>
+
+            <th>
+              Test
+            </th>
+
+            <th>
+              Doctor
+            </th>
+
+            <th>
+              Sample
+            </th>
+
+            <th>
+              Date
+            </th>
+
+            <th>
+              Result
+            </th>
+
+            <th>
+              Amount
+            </th>
+
+            <th>
+              Status
+            </th>
+
+            <th>
+              Action
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+
+          <!-- =================================================
+               TEST ROWS
+               ================================================= -->
+
+          @for (
+            test of filteredTests;
+            track test.id
+          ) {
+
+            <tr>
+
+
+              <!-- TEST ID -->
+
+              <td>
+
+                <div class="test-id">
+
+                  <div class="test-icon">
+                    🧪
+                  </div>
+
+                  <div class="test-id-details">
+
+                    <strong>
+                      {{ test.testId }}
+                    </strong>
+
+                    <span>
+                      {{ test.category }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+
+              <!-- PATIENT -->
+
+              <td>
+
+                <div class="patient-info">
+
+                  <strong>
+                    {{ test.patientName }}
+                  </strong>
+
+                  <span>
+                    {{ test.patientId }}
+                  </span>
+
+                </div>
+
+              </td>
+
+
+              <!-- TEST NAME -->
+
+              <td>
+
+                <div class="test-name">
+                  {{ test.testName }}
+                </div>
+
+              </td>
+
+
+              <!-- DOCTOR -->
+
+              <td>
+
+                <div class="doctor-name">
+                  {{ test.doctor }}
+                </div>
+
+              </td>
+
+
+              <!-- SAMPLE -->
+
+              <td>
+
+                <span class="sample-badge">
+                  {{ test.sample }}
+                </span>
+
+              </td>
+
+
+              <!-- DATE -->
+
+              <td>
+
+                <span class="test-date">
+                  {{ test.testDate }}
+                </span>
+
+              </td>
+
+
+              <!-- RESULT -->
+
+              <td>
+
+                <span
+                  class="result-text"
+                  [class.pending-result]="
+                    test.result === 'Pending'
+                  "
+                  [class.processing-result]="
+                    test.result === 'Processing'
+                  "
+                >
+
+                  {{ test.result }}
+
+                </span>
+
+              </td>
+
+
+              <!-- AMOUNT -->
+
+              <td>
+
+                <strong class="amount">
+                  ₹{{ test.amount.toFixed(2) }}
+                </strong>
+
+              </td>
+
+
+              <!-- STATUS -->
+
+              <td>
+
+                <span
+                  class="status-badge"
+
+                  [class.pending]="
+                    test.status === 'Pending'
+                  "
+
+                  [class.in-progress]="
+                    test.status === 'In Progress'
+                  "
+
+                  [class.completed]="
+                    test.status === 'Completed'
+                  "
+
+                  [class.cancelled]="
+                    test.status === 'Cancelled'
+                  "
+                >
+
+                  <span class="status-dot"></span>
+
+                  {{ test.status }}
+
+                </span>
+
+              </td>
+
+
+              <!-- ACTIONS -->
+
+              <td>
+
+                <div class="action-buttons">
+
+
+                  <!-- VIEW -->
+
+                  <button
+                    type="button"
+                    class="view-action"
+                    title="View Test"
+                    (click)="viewTest(test)"
+                  >
+
+                    👁
+
+                  </button>
+
+
+                  <!-- UPDATE -->
+
+                  @if (
+                    test.status === 'Pending' ||
+                    test.status === 'In Progress'
+                  ) {
+
+                    <button
+                      type="button"
+                      class="update-action"
+                      title="Update Status"
+                      (click)="updateStatus(test)"
+                    >
+
+                      Update
+
+                    </button>
+
+                  }
+
+
+                  <!-- DELETE -->
+
+                  <button
+                    type="button"
+                    class="delete-action"
+                    title="Delete Test"
+                    (click)="deleteTest(test)"
+                  >
+
+                    🗑
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+          <!-- =================================================
+               NO DATA
+               ================================================= -->
+
+          @if (
+            filteredTests.length === 0
+          ) {
+
+            <tr>
+
+              <td
+                colspan="10"
+                class="empty-state"
+              >
+
+                <div class="empty-icon">
+                  🧪
+                </div>
+
+                <strong>
+                  No laboratory tests found
+                </strong>
+
+                <span>
+                  Try changing your search or filters.
+                </span>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       ADD LAB TEST MODAL
+       ===================================================== -->
+
+  @if (showAddTest) {
+
+    <div
+      class="modal-overlay"
+      (click)="closeAddTest()"
+    >
+
+
+      <div
+        class="modal"
+        (click)="$event.stopPropagation()"
+      >
+
+
+        <!-- =================================================
+             MODAL HEADER
+             ================================================= -->
+
+        <div class="modal-header">
+
+          <div>
+
+            <h2>
+              New Laboratory Test
+            </h2>
+
+            <p>
+              Enter patient and test information.
+            </p>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeAddTest()"
+          >
+
+            ×
+
+          </button>
+
+        </div>
+
+
+        <!-- =================================================
+             FORM
+             ================================================= -->
+
+        <div class="form-grid">
+
+
+          <!-- PATIENT NAME -->
+
+          <div class="form-group">
+
+            <label>
+              Patient Name *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newTest.patientName"
+              placeholder="e.g. Rahul Kumar"
+            />
+
+          </div>
+
+
+          <!-- PATIENT ID -->
+
+          <div class="form-group">
+
+            <label>
+              Patient ID *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newTest.patientId"
+              placeholder="e.g. PID-1011"
+            />
+
+          </div>
+
+
+          <!-- TEST NAME -->
+
+          <div class="form-group">
+
+            <label>
+              Test Name *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newTest.testName"
+              placeholder="e.g. Complete Blood Count"
+            />
+
+          </div>
+
+
+          <!-- CATEGORY -->
+
+          <div class="form-group">
+
+            <label>
+              Category
+            </label>
+
+            <select
+              [(ngModel)]="newTest.category"
+            >
+
+              <option value="Hematology">
+                Hematology
+              </option>
+
+              <option value="Biochemistry">
+                Biochemistry
+              </option>
+
+              <option value="Pathology">
+                Pathology
+              </option>
+
+              <option value="Radiology">
+                Radiology
+              </option>
+
+              <option value="Hormones">
+                Hormones
+              </option>
+
+              <option value="Cardiology">
+                Cardiology
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- DOCTOR -->
+
+          <div class="form-group">
+
+            <label>
+              Doctor *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newTest.doctor"
+              placeholder="e.g. Dr. Amit Sharma"
+            />
+
+          </div>
+
+
+          <!-- SAMPLE -->
+
+          <div class="form-group">
+
+            <label>
+              Sample
+            </label>
+
+            <select
+              [(ngModel)]="newTest.sample"
+            >
+
+              <option value="Blood">
+                Blood
+              </option>
+
+              <option value="Urine">
+                Urine
+              </option>
+
+              <option value="X-Ray">
+                X-Ray
+              </option>
+
+              <option value="MRI">
+                MRI
+              </option>
+
+              <option value="ECG">
+                ECG
+              </option>
+
+              <option value="Other">
+                Other
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- TEST DATE -->
+
+          <div class="form-group">
+
+            <label>
+              Test Date *
+            </label>
+
+            <input
+              type="date"
+              [(ngModel)]="newTest.testDate"
+            />
+
+          </div>
+
+
+          <!-- AMOUNT -->
+
+          <div class="form-group">
+
+            <label>
+              Amount (₹)
+            </label>
+
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              [(ngModel)]="newTest.amount"
+              placeholder="e.g. 500"
+            />
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             MODAL FOOTER
+             ================================================= -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeAddTest()"
+          >
+
+            Cancel
+
+          </button>
+
+
+          <button
+            type="button"
+            class="save-button"
+            (click)="addTest()"
+          >
+
+            + Add Test
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

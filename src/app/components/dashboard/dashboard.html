@@ -1,0 +1,712 @@
+<div class="dashboard-page">
+
+  <div class="dashboard-content">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+      <div>
+
+        <h1>
+          Dashboard
+        </h1>
+
+        <p>
+          Hospital Management System
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        (click)="retry()">
+
+        ↻ Refresh
+
+      </button>
+
+    </div>
+
+
+    <!-- API ERROR -->
+
+    @if (errorMessage) {
+
+      <div class="dashboard-warning">
+
+        <span>⚠️</span>
+
+        <div>
+
+          <strong>
+            Dashboard API unavailable
+          </strong>
+
+          <p>
+            {{ errorMessage }}
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          (click)="retry()">
+
+          Retry
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- STATS -->
+
+    <section class="stats-grid">
+
+      <div class="stat-card">
+
+        <div class="stat-icon blue">
+          👥
+        </div>
+
+        <div class="stat-content">
+
+          <div class="stat-title">
+            Total Patients
+          </div>
+
+          <div class="stat-number">
+            {{ dashboardData.totalPatients ?? 0 }}
+          </div>
+
+          <div class="stat-change positive">
+            Active patients
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon green">
+          👨‍⚕️
+        </div>
+
+        <div class="stat-content">
+
+          <div class="stat-title">
+            Total Doctors
+          </div>
+
+          <div class="stat-number">
+            {{ dashboardData.totalDoctors ?? 0 }}
+          </div>
+
+          <div class="stat-change positive">
+            Medical staff
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon purple">
+          📅
+        </div>
+
+        <div class="stat-content">
+
+          <div class="stat-title">
+            Appointments
+          </div>
+
+          <div class="stat-number">
+            {{ dashboardData.totalAppointments ?? 0 }}
+          </div>
+
+          <div class="stat-change neutral">
+            Scheduled
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon orange">
+          🛏️
+        </div>
+
+        <div class="stat-content">
+
+          <div class="stat-title">
+            Total Beds
+          </div>
+
+          <div class="stat-number">
+            {{ dashboardData.totalBeds ?? 0 }}
+          </div>
+
+          <div class="stat-change neutral">
+            Hospital capacity
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon teal">
+          ₹
+        </div>
+
+        <div class="stat-content">
+
+          <div class="stat-title">
+            Revenue
+          </div>
+
+          <div class="stat-number revenue">
+            ₹{{ dashboardData.totalRevenue ?? 0 }}
+          </div>
+
+          <div class="stat-change positive">
+            Total revenue
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ALERTS -->
+
+    <section class="dashboard-card alerts-card">
+
+      <div class="card-header">
+
+        <h2>
+          Alerts
+        </h2>
+
+        @if (alerts.length > 0) {
+
+          <button
+            type="button"
+            class="view-button"
+            (click)="clearAlerts()">
+
+            Clear All
+
+          </button>
+
+        }
+
+      </div>
+
+
+      @if (alerts.length === 0) {
+
+        <div class="no-alerts">
+
+          <span>✓</span>
+
+          <p>
+            No alerts available.
+          </p>
+
+        </div>
+
+      }
+
+
+      @if (alerts.length > 0) {
+
+        <div class="alerts-list">
+
+          @for (
+            alert of alerts;
+            track alert.id
+          ) {
+
+            <div
+              class="alert-card"
+              [class.alert-warning]="alert.type === 'warning'"
+              [class.alert-danger]="alert.type === 'danger'"
+              [class.alert-success]="alert.type === 'success'"
+              [class.alert-info]="alert.type === 'info'">
+
+              <div class="alert-icon">
+                {{ alert.icon ?? '!' }}
+              </div>
+
+              <div class="alert-content">
+
+                @if (alert.title) {
+
+                  <h3>
+                    {{ alert.title }}
+                  </h3>
+
+                }
+
+                <p>
+                  {{ alert.message }}
+                </p>
+
+                @if (alert.description) {
+
+                  <small>
+                    {{ alert.description }}
+                  </small>
+
+                }
+
+              </div>
+
+              <button
+                type="button"
+                class="alert-close"
+                (click)="removeAlert(alert.id)">
+
+                ×
+
+              </button>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+
+    <!-- APPOINTMENTS + CHART -->
+
+    <section class="middle-grid">
+
+      <div class="dashboard-card">
+
+        <div class="card-header">
+
+          <h2>
+            Today's Appointments
+          </h2>
+
+          <button class="view-button">
+            View All
+          </button>
+
+        </div>
+
+        <div class="appointment-table">
+
+          <div class="table-header">
+
+            <div>Time</div>
+            <div>Patient</div>
+            <div>Doctor</div>
+            <div>Department</div>
+            <div>Status</div>
+
+          </div>
+
+
+          <div class="table-row">
+
+            <div class="appointment-time">
+              09:00 AM
+            </div>
+
+            <div>
+              Patient
+            </div>
+
+            <div>
+              Doctor
+            </div>
+
+            <div>
+              General
+            </div>
+
+            <div>
+
+              <span class="status confirmed">
+                Confirmed
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="table-row">
+
+            <div class="appointment-time">
+              10:30 AM
+            </div>
+
+            <div>
+              Patient
+            </div>
+
+            <div>
+              Doctor
+            </div>
+
+            <div>
+              Cardiology
+            </div>
+
+            <div>
+
+              <span class="status pending">
+                Pending
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CHART -->
+
+      <div class="dashboard-card">
+
+        <div class="card-header">
+
+          <h2>
+            Hospital Activity
+          </h2>
+
+          <select>
+
+            <option>
+              This Week
+            </option>
+
+            <option>
+              This Month
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="chart-container">
+
+          <svg
+            class="hospital-chart"
+            viewBox="0 0 600 180"
+            preserveAspectRatio="none">
+
+            <line
+              class="grid-line"
+              x1="0"
+              y1="30"
+              x2="600"
+              y2="30" />
+
+            <line
+              class="grid-line"
+              x1="0"
+              y1="75"
+              x2="600"
+              y2="75" />
+
+            <line
+              class="grid-line"
+              x1="0"
+              y1="120"
+              x2="600"
+              y2="120" />
+
+            <polyline
+              class="appointment-line"
+              points="
+                0,130
+                80,105
+                160,120
+                240,80
+                320,95
+                400,55
+                480,70
+                600,35
+              " />
+
+            <polyline
+              class="revenue-line"
+              points="
+                0,145
+                80,130
+                160,135
+                240,110
+                320,120
+                400,85
+                480,90
+                600,65
+              " />
+
+          </svg>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOTTOM -->
+
+    <section class="bottom-grid">
+
+      <div class="dashboard-card department-card">
+
+        <div class="card-header">
+
+          <h2>
+            Departments
+          </h2>
+
+        </div>
+
+        <div class="department-content">
+
+          <div class="donut-chart">
+
+            <div class="donut-hole"></div>
+
+          </div>
+
+          <div class="department-list">
+
+            <div class="department-item">
+              <span class="dot blue-dot"></span>
+              <span>General</span>
+              <strong>35%</strong>
+            </div>
+
+            <div class="department-item">
+              <span class="dot green-dot"></span>
+              <span>Cardiology</span>
+              <strong>20%</strong>
+            </div>
+
+            <div class="department-item">
+              <span class="dot orange-dot"></span>
+              <span>Orthopedic</span>
+              <strong>15%</strong>
+            </div>
+
+            <div class="department-item">
+              <span class="dot purple-dot"></span>
+              <span>Neurology</span>
+              <strong>15%</strong>
+            </div>
+
+            <div class="department-item">
+              <span class="dot pink-dot"></span>
+              <span>Pediatrics</span>
+              <strong>10%</strong>
+            </div>
+
+            <div class="department-item">
+              <span class="dot gray-dot"></span>
+              <span>Others</span>
+              <strong>5%</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="dashboard-card recent-card">
+
+        <div class="card-header">
+
+          <h2>
+            Recent Patients
+          </h2>
+
+          <button class="view-button">
+            View All
+          </button>
+
+        </div>
+
+        <div class="recent-list">
+
+          <div class="recent-patient">
+
+            <div class="patient-avatar">
+              👨🏻
+            </div>
+
+            <div class="patient-details">
+
+              <strong>
+                Patient Name
+              </strong>
+
+              <span>
+                General
+              </span>
+
+            </div>
+
+            <div class="patient-date">
+              Today
+            </div>
+
+          </div>
+
+
+          <div class="recent-patient">
+
+            <div class="patient-avatar">
+              👩🏻
+            </div>
+
+            <div class="patient-details">
+
+              <strong>
+                Patient Name
+              </strong>
+
+              <span>
+                Cardiology
+              </span>
+
+            </div>
+
+            <div class="patient-date">
+              Today
+            </div>
+
+          </div>
+
+
+          <div class="recent-patient">
+
+            <div class="patient-avatar">
+              👨🏻
+            </div>
+
+            <div class="patient-details">
+
+              <strong>
+                Patient Name
+              </strong>
+
+              <span>
+                Orthopedic
+              </span>
+
+            </div>
+
+            <div class="patient-date">
+              Yesterday
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="dashboard-card alerts-card">
+
+        <div class="card-header">
+
+          <h2>
+            System Alerts
+          </h2>
+
+        </div>
+
+        <div class="alerts-list">
+
+          <div class="alert-item">
+
+            <div class="alert-icon danger">
+              !
+            </div>
+
+            <div class="alert-content">
+
+              <strong>
+                System Status
+              </strong>
+
+              <span>
+                Hospital system is running normally.
+              </span>
+
+            </div>
+
+            <span class="alert-time">
+              Now
+            </span>
+
+          </div>
+
+
+          <div class="alert-item">
+
+            <div class="alert-icon warning">
+              !
+            </div>
+
+            <div class="alert-content">
+
+              <strong>
+                Inventory Check
+              </strong>
+
+              <span>
+                Review pharmacy stock.
+              </span>
+
+            </div>
+
+            <span class="alert-time">
+              Today
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</div>

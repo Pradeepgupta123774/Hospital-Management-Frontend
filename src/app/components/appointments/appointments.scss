@@ -1,0 +1,1011 @@
+* {
+  box-sizing: border-box;
+}
+
+
+.appointments-page {
+  padding: 28px;
+
+  min-height: calc(100vh - 71px);
+
+  background: #f5f7fb;
+}
+
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.page-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+
+.breadcrumb {
+  color: #8a93a3;
+
+  font-size: 12px;
+
+  margin-bottom: 8px;
+}
+
+
+.breadcrumb span {
+  margin: 0 7px;
+
+  color: #b2b9c5;
+}
+
+
+.page-header h1 {
+  margin: 0;
+
+  font-size: 27px;
+
+  color: #101828;
+}
+
+
+.page-header p {
+  margin: 5px 0 0;
+
+  color: #667085;
+
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   ADD BUTTON
+===================================================== */
+
+.add-button {
+  border: none;
+
+  background: #2468d9;
+
+  color: white;
+
+  height: 43px;
+
+  padding: 0 17px;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  box-shadow:
+    0 4px 10px rgba(36,104,217,.20);
+
+  transition: .2s;
+}
+
+
+.add-button:hover {
+  background: #185bc8;
+
+  transform: translateY(-1px);
+}
+
+
+.plus {
+  font-size: 21px;
+
+  font-weight: 300;
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.appointment-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 16px;
+
+  margin-bottom: 20px;
+}
+
+
+.small-stat {
+  background: white;
+
+  border: 1px solid #e7ebf1;
+
+  border-radius: 11px;
+
+  min-height: 95px;
+
+  padding: 17px;
+
+  display: flex;
+
+  align-items: center;
+
+  box-shadow:
+    0 2px 5px rgba(16,24,40,.03);
+}
+
+
+.small-stat-icon {
+  width: 48px;
+
+  height: 48px;
+
+  border-radius: 10px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 23px;
+
+  margin-right: 13px;
+}
+
+
+.small-stat-icon.blue {
+  background: #e7efff;
+
+  color: #2768d9;
+}
+
+
+.small-stat-icon.green {
+  background: #e2f8eb;
+
+  color: #1aa35c;
+}
+
+
+.small-stat-icon.orange {
+  background: #fff0d9;
+
+  color: #e99a1c;
+}
+
+
+.small-stat-icon.purple {
+  background: #eeeaff;
+
+  color: #7654d9;
+}
+
+
+.small-stat span {
+  display: block;
+
+  color: #667085;
+
+  font-size: 12px;
+
+  margin-bottom: 5px;
+}
+
+
+.small-stat strong {
+  font-size: 23px;
+
+  color: #101828;
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+.filter-card {
+  background: white;
+
+  border: 1px solid #e7ebf1;
+
+  border-radius: 11px;
+
+  padding: 14px;
+
+  display: grid;
+
+  grid-template-columns:
+    2fr
+    1fr
+    1.2fr
+    1fr
+    auto;
+
+  gap: 10px;
+
+  margin-bottom: 18px;
+
+  box-shadow:
+    0 2px 5px rgba(16,24,40,.03);
+}
+
+
+.search-container {
+  height: 41px;
+
+  border: 1px solid #dce2eb;
+
+  border-radius: 7px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 11px;
+
+  background: #fbfcfe;
+}
+
+
+.search-icon {
+  font-size: 22px;
+
+  color: #8791a2;
+
+  margin-right: 8px;
+}
+
+
+.search-container input {
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  width: 100%;
+
+  font-size: 12px;
+}
+
+
+.filter-card select,
+.filter-card > input {
+  height: 41px;
+
+  border: 1px solid #dce2eb;
+
+  border-radius: 7px;
+
+  padding: 0 10px;
+
+  outline: none;
+
+  color: #465063;
+
+  background: white;
+
+  font-size: 12px;
+}
+
+
+.clear-button {
+  height: 41px;
+
+  border: 1px solid #dce2eb;
+
+  background: white;
+
+  border-radius: 7px;
+
+  padding: 0 15px;
+
+  color: #526071;
+
+  cursor: pointer;
+
+  font-size: 12px;
+}
+
+
+.clear-button:hover {
+  background: #f5f7fb;
+}
+
+
+/* =====================================================
+   APPOINTMENT CARD
+===================================================== */
+
+.appointment-card {
+  background: white;
+
+  border: 1px solid #e7ebf1;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 2px 5px rgba(16,24,40,.03);
+
+  overflow: hidden;
+}
+
+
+.appointment-card-header {
+  min-height: 72px;
+
+  padding: 0 20px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  border-bottom: 1px solid #edf0f4;
+}
+
+
+.appointment-card-header h2 {
+  margin: 0 0 4px;
+
+  font-size: 16px;
+
+  color: #101828;
+}
+
+
+.appointment-card-header span {
+  font-size: 11px;
+
+  color: #7b8493;
+}
+
+
+.export-button {
+  height: 36px;
+
+  border: 1px solid #dce2eb;
+
+  background: white;
+
+  border-radius: 7px;
+
+  padding: 0 13px;
+
+  cursor: pointer;
+
+  color: #3d4757;
+
+  font-size: 12px;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+
+table {
+  width: 100%;
+
+  min-width: 1050px;
+
+  border-collapse: collapse;
+}
+
+
+thead {
+  background: #f8faff;
+}
+
+
+th {
+  height: 43px;
+
+  text-align: left;
+
+  padding: 0 18px;
+
+  font-size: 10px;
+
+  color: #687385;
+
+  font-weight: 700;
+
+  letter-spacing: .3px;
+}
+
+
+td {
+  padding: 13px 18px;
+
+  border-top: 1px solid #edf0f4;
+
+  font-size: 12px;
+
+  color: #344054;
+}
+
+
+tbody tr {
+  transition: .15s;
+}
+
+
+tbody tr:hover {
+  background: #fafcff;
+}
+
+
+/* =====================================================
+   TIME
+===================================================== */
+
+.time-cell {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+.time-cell strong {
+  color: #2364ce;
+
+  font-size: 12px;
+}
+
+
+.time-cell span {
+  color: #8a93a3;
+
+  font-size: 10px;
+}
+
+
+/* =====================================================
+   PATIENT
+===================================================== */
+
+.patient-cell,
+.doctor-cell {
+  display: flex;
+
+  align-items: center;
+}
+
+
+.patient-avatar {
+  width: 35px;
+
+  height: 35px;
+
+  border-radius: 50%;
+
+  background: #eaf1fb;
+
+  color: #2468d9;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-weight: 700;
+
+  margin-right: 9px;
+}
+
+
+.patient-cell strong,
+.doctor-cell strong {
+  display: block;
+
+  font-size: 12px;
+
+  color: #263143;
+}
+
+
+.patient-cell span,
+.doctor-cell span {
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 10px;
+
+  color: #8a93a3;
+}
+
+
+/* =====================================================
+   DOCTOR
+===================================================== */
+
+.doctor-avatar {
+  width: 35px;
+
+  height: 35px;
+
+  border-radius: 50%;
+
+  background: #eeeaff;
+
+  color: #7654d9;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 18px;
+
+  margin-right: 9px;
+}
+
+
+/* =====================================================
+   DEPARTMENT
+===================================================== */
+
+.department-badge {
+  background: #f0f5ff;
+
+  color: #3767ae;
+
+  border-radius: 5px;
+
+  padding: 6px 8px;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+
+.type-text {
+  color: #667085;
+
+  font-size: 11px;
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status-badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  border-radius: 6px;
+
+  padding: 6px 9px;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+
+.status-dot {
+  width: 6px;
+
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+
+.status-badge.confirmed {
+  background: #e4f7ec;
+
+  color: #17864c;
+}
+
+
+.status-badge.pending {
+  background: #fff2d9;
+
+  color: #e39518;
+}
+
+
+.status-badge.completed {
+  background: #e6efff;
+
+  color: #2866c9;
+}
+
+
+.status-badge.cancelled {
+  background: #ffe8e8;
+
+  color: #df4b4b;
+}
+
+
+/* =====================================================
+   ACTION
+===================================================== */
+
+.action-buttons {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+
+.action-buttons button {
+  width: 31px;
+
+  height: 31px;
+
+  border: 1px solid #e3e7ed;
+
+  border-radius: 6px;
+
+  background: white;
+
+  cursor: pointer;
+
+  font-size: 13px;
+
+  color: #536071;
+}
+
+
+.action-buttons button:hover {
+  background: #f1f5fb;
+
+  color: #2468d9;
+}
+
+
+.action-buttons .delete-action:hover {
+  color: #e44949;
+}
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.empty-row {
+  height: 250px;
+
+  text-align: center;
+}
+
+
+.empty-state {
+  color: #667085;
+}
+
+
+.empty-state > div {
+  font-size: 35px;
+}
+
+
+.empty-state h3 {
+  margin: 10px 0 5px;
+
+  color: #344054;
+
+  font-size: 15px;
+}
+
+
+.empty-state p {
+  margin: 0;
+
+  font-size: 12px;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 2000;
+
+  background: rgba(15, 23, 42, .48);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+}
+
+
+.appointment-modal {
+  width: 700px;
+
+  max-width: 100%;
+
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  background: white;
+
+  border-radius: 13px;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.20);
+}
+
+
+.modal-header {
+  padding: 20px 23px;
+
+  border-bottom: 1px solid #edf0f4;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+}
+
+
+.modal-header h2 {
+  margin: 0;
+
+  font-size: 19px;
+
+  color: #101828;
+}
+
+
+.modal-header p {
+  margin: 5px 0 0;
+
+  font-size: 11px;
+
+  color: #7b8493;
+}
+
+
+.close-button {
+  width: 32px;
+
+  height: 32px;
+
+  border: none;
+
+  background: #f3f5f8;
+
+  border-radius: 50%;
+
+  font-size: 22px;
+
+  color: #687385;
+
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+form {
+  padding: 22px;
+}
+
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 17px;
+}
+
+
+.form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+
+.form-group label {
+  font-size: 11px;
+
+  font-weight: 600;
+
+  color: #344054;
+}
+
+
+.form-group label span {
+  color: #e54848;
+}
+
+
+.form-group input,
+.form-group select {
+  height: 41px;
+
+  border: 1px solid #dce2eb;
+
+  border-radius: 7px;
+
+  padding: 0 11px;
+
+  outline: none;
+
+  font-size: 12px;
+
+  color: #344054;
+
+  background: white;
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #4280df;
+
+  box-shadow:
+    0 0 0 3px rgba(66,128,223,.10);
+}
+
+
+/* =====================================================
+   MODAL FOOTER
+===================================================== */
+
+.modal-footer {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 24px;
+
+  padding-top: 17px;
+
+  border-top: 1px solid #edf0f4;
+}
+
+
+.cancel-button,
+.save-button {
+  height: 40px;
+
+  border-radius: 7px;
+
+  padding: 0 17px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+.cancel-button {
+  border: 1px solid #dce2eb;
+
+  background: white;
+
+  color: #475467;
+}
+
+
+.save-button {
+  border: none;
+
+  background: #2468d9;
+
+  color: white;
+}
+
+
+.save-button:hover {
+  background: #185bc8;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1100px) {
+
+  .appointment-stats {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+
+  .filter-card {
+    grid-template-columns:
+      1fr 1fr;
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .appointments-page {
+    padding: 18px;
+  }
+
+
+  .page-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 15px;
+  }
+
+
+  .appointment-stats {
+    grid-template-columns: 1fr;
+  }
+
+
+  .filter-card {
+    grid-template-columns: 1fr;
+  }
+
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

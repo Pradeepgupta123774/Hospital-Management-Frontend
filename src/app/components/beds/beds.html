@@ -1,0 +1,756 @@
+<div class="beds-page">
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+
+  <div class="page-header">
+
+    <div>
+
+      <div class="breadcrumb">
+        Dashboard
+        <span>›</span>
+        Beds
+      </div>
+
+      <h1>
+        Beds
+      </h1>
+
+      <p>
+        Manage hospital beds, occupancy and patient assignments.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="add-bed-button"
+      (click)="openAddBed()"
+    >
+      <span>+</span>
+      Add Bed
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       STATISTICS
+       ===================================================== -->
+
+  <div class="stats-grid">
+
+
+    <!-- TOTAL -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon blue">
+        🛏
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Total Beds
+        </div>
+
+        <div class="stat-number">
+          {{ totalBeds }}
+        </div>
+
+        <div class="stat-description">
+          Hospital beds
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- OCCUPIED -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon red">
+        🛏
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Occupied
+        </div>
+
+        <div class="stat-number">
+          {{ occupiedBeds }}
+        </div>
+
+        <div class="stat-description">
+          Currently occupied
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- AVAILABLE -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon green">
+        ✓
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Available
+        </div>
+
+        <div class="stat-number">
+          {{ availableBeds }}
+        </div>
+
+        <div class="stat-description">
+          Ready for patients
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- RESERVED -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon orange">
+        ⏱
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Reserved
+        </div>
+
+        <div class="stat-number">
+          {{ reservedBeds }}
+        </div>
+
+        <div class="stat-description">
+          Reserved beds
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- MAINTENANCE -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon purple">
+        🔧
+      </div>
+
+      <div>
+
+        <div class="stat-title">
+          Maintenance
+        </div>
+
+        <div class="stat-number">
+          {{ maintenanceBeds }}
+        </div>
+
+        <div class="stat-description">
+          Under maintenance
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       FILTER BAR
+       ===================================================== -->
+
+  <div class="filter-card">
+
+    <div class="search-wrapper">
+
+      <span>
+        ⌕
+      </span>
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search bed number, ward, room or patient..."
+      />
+
+    </div>
+
+
+    <select
+      [(ngModel)]="selectedStatus"
+      class="filter-select"
+    >
+
+      <option value="ALL">
+        All Status
+      </option>
+
+      <option value="Available">
+        Available
+      </option>
+
+      <option value="Occupied">
+        Occupied
+      </option>
+
+      <option value="Reserved">
+        Reserved
+      </option>
+
+      <option value="Maintenance">
+        Maintenance
+      </option>
+
+    </select>
+
+
+    <select
+      [(ngModel)]="selectedType"
+      class="filter-select"
+    >
+
+      <option value="ALL">
+        All Types
+      </option>
+
+      <option value="General">
+        General
+      </option>
+
+      <option value="ICU">
+        ICU
+      </option>
+
+      <option value="Private">
+        Private
+      </option>
+
+      <option value="Emergency">
+        Emergency
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <!-- =====================================================
+       BED TABLE
+       ===================================================== -->
+
+  <div class="bed-card">
+
+    <div class="card-header">
+
+      <div>
+
+        <h2>
+          Hospital Beds
+        </h2>
+
+        <p>
+          {{ filteredBeds.length }}
+          beds found
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Bed
+            </th>
+
+            <th>
+              Ward
+            </th>
+
+            <th>
+              Room
+            </th>
+
+            <th>
+              Type
+            </th>
+
+            <th>
+              Patient
+            </th>
+
+            <th>
+              Admission
+            </th>
+
+            <th>
+              Status
+            </th>
+
+            <th>
+              Action
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          @for (
+            bed of filteredBeds;
+            track bed.id
+          ) {
+
+            <tr>
+
+              <!-- BED -->
+
+              <td>
+
+                <div class="bed-info">
+
+                  <div class="bed-icon">
+                    🛏
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      {{ bed.bedNumber }}
+                    </strong>
+
+                    <span>
+                      {{ bed.floor }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+
+              <!-- WARD -->
+
+              <td>
+
+                <span class="ward-name">
+                  {{ bed.ward }}
+                </span>
+
+              </td>
+
+
+              <!-- ROOM -->
+
+              <td>
+                <strong>
+                  {{ bed.roomNumber }}
+                </strong>
+              </td>
+
+
+              <!-- TYPE -->
+
+              <td>
+
+                <span
+                  class="type-badge"
+                  [class.icu]="bed.bedType === 'ICU'"
+                  [class.private]="bed.bedType === 'Private'"
+                  [class.emergency]="bed.bedType === 'Emergency'"
+                >
+                  {{ bed.bedType }}
+                </span>
+
+              </td>
+
+
+              <!-- PATIENT -->
+
+              <td>
+
+                @if (bed.patientName) {
+
+                  <div class="patient-info">
+
+                    <strong>
+                      {{ bed.patientName }}
+                    </strong>
+
+                    <span>
+                      {{ bed.patientId }}
+                    </span>
+
+                  </div>
+
+                }
+                @else {
+
+                  <span class="no-patient">
+                    No patient
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- DATE -->
+
+              <td>
+
+                @if (bed.admissionDate) {
+
+                  {{ bed.admissionDate }}
+
+                }
+                @else {
+
+                  <span class="empty-date">
+                    —
+
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- STATUS -->
+
+              <td>
+
+                <span
+                  class="status-badge"
+                  [class.available]="bed.status === 'Available'"
+                  [class.occupied]="bed.status === 'Occupied'"
+                  [class.reserved]="bed.status === 'Reserved'"
+                  [class.maintenance]="bed.status === 'Maintenance'"
+                >
+
+                  <span class="status-dot"></span>
+
+                  {{ bed.status }}
+
+                </span>
+
+              </td>
+
+
+              <!-- ACTION -->
+
+              <td>
+
+                <div class="action-buttons">
+
+
+                  <button
+                    type="button"
+                    class="view-action"
+                    title="View"
+                    (click)="viewBed(bed)"
+                  >
+                    👁
+                  </button>
+
+
+                  @if (bed.status === 'Available') {
+
+                    <button
+                      type="button"
+                      class="assign-action"
+                      title="Assign Bed"
+                      (click)="assignBed(bed)"
+                    >
+                      Assign
+                    </button>
+
+                  }
+
+
+                  @if (bed.status === 'Occupied') {
+
+                    <button
+                      type="button"
+                      class="release-action"
+                      title="Release Bed"
+                      (click)="releaseBed(bed)"
+                    >
+                      Release
+                    </button>
+
+                  }
+
+
+                  <button
+                    type="button"
+                    class="delete-action"
+                    title="Delete"
+                    (click)="deleteBed(bed)"
+                  >
+                    🗑
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+          @if (filteredBeds.length === 0) {
+
+            <tr>
+
+              <td
+                colspan="8"
+                class="empty-state"
+              >
+
+                <div class="empty-icon">
+                  🛏
+                </div>
+
+                <strong>
+                  No beds found
+                </strong>
+
+                <span>
+                  Try changing your search or filters.
+                </span>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       ADD BED MODAL
+       ===================================================== -->
+
+  @if (showAddBed) {
+
+    <div
+      class="modal-overlay"
+      (click)="closeAddBed()"
+    >
+
+      <div
+        class="modal"
+        (click)="$event.stopPropagation()"
+      >
+
+        <!-- HEADER -->
+
+        <div class="modal-header">
+
+          <div>
+
+            <h2>
+              Add New Bed
+            </h2>
+
+            <p>
+              Enter bed information below.
+            </p>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeAddBed()"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <div class="form-grid">
+
+
+          <!-- BED NUMBER -->
+
+          <div class="form-group">
+
+            <label>
+              Bed Number *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newBed.bedNumber"
+              placeholder="e.g. BED-501"
+            />
+
+          </div>
+
+
+          <!-- WARD -->
+
+          <div class="form-group">
+
+            <label>
+              Ward *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newBed.ward"
+              placeholder="e.g. General Ward"
+            />
+
+          </div>
+
+
+          <!-- FLOOR -->
+
+          <div class="form-group">
+
+            <label>
+              Floor *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newBed.floor"
+              placeholder="e.g. 1st Floor"
+            />
+
+          </div>
+
+
+          <!-- ROOM -->
+
+          <div class="form-group">
+
+            <label>
+              Room Number *
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="newBed.roomNumber"
+              placeholder="e.g. 105"
+            />
+
+          </div>
+
+
+          <!-- TYPE -->
+
+          <div class="form-group full-width">
+
+            <label>
+              Bed Type
+            </label>
+
+            <select
+              [(ngModel)]="newBed.bedType"
+            >
+
+              <option value="General">
+                General
+              </option>
+
+              <option value="ICU">
+                ICU
+              </option>
+
+              <option value="Private">
+                Private
+              </option>
+
+              <option value="Emergency">
+                Emergency
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeAddBed()"
+          >
+            Cancel
+          </button>
+
+
+          <button
+            type="button"
+            class="save-button"
+            (click)="addBed()"
+          >
+            + Add Bed
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

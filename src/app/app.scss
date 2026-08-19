@@ -1,0 +1,1132 @@
+/* =========================================================
+   CAREPLUS HOSPITAL MANAGEMENT
+   APP GLOBAL LAYOUT
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+
+  font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color: #101828;
+}
+
+
+/* =========================================================
+   HOSPITAL APP
+   ========================================================= */
+
+.hospital-app {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+
+  background: #f5f7fb;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 255px;
+  min-width: 255px;
+  height: 100vh;
+
+  z-index: 1000;
+
+  display: flex;
+
+  flex-direction: column;
+
+  background:
+    linear-gradient(
+      180deg,
+      #16477f 0%,
+      #123f78 50%,
+      #103b73 100%
+    );
+
+  color: #ffffff;
+
+  box-shadow:
+    2px 0 10px rgba(0, 0, 0, .06);
+
+  transition:
+    transform .3s ease;
+}
+
+
+/* =========================================================
+   SIDEBAR CLOSED
+   ========================================================= */
+
+.sidebar.closed {
+  transform: translateX(-100%);
+}
+
+
+/* =========================================================
+   LOGO SECTION
+   ========================================================= */
+
+.logo-section {
+  height: 88px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 23px;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, .08);
+}
+
+
+/* =========================================================
+   LOGO BOX
+   ========================================================= */
+
+.logo-box {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: #ffffff;
+
+  color: #1764d8;
+
+  font-size: 39px;
+
+  line-height: 48px;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, .08);
+}
+
+
+/* =========================================================
+   LOGO TEXT
+   ========================================================= */
+
+.logo-text {
+  margin-left: 12px;
+
+  min-width: 0;
+}
+
+.hospital-name {
+  font-size: 25px;
+
+  line-height: 26px;
+
+  font-weight: 700;
+
+  color: #ffffff;
+}
+
+.hospital-subtitle {
+  margin-top: 3px;
+
+  font-size: 11px;
+
+  line-height: 14px;
+
+  letter-spacing: 4px;
+
+  color: rgba(255, 255, 255, .85);
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.navigation {
+  flex: 1;
+
+  min-height: 0;
+
+  padding: 15px 12px;
+
+  overflow-y: auto;
+
+  overflow-x: hidden;
+}
+
+
+/* Scrollbar */
+
+.navigation::-webkit-scrollbar {
+  width: 5px;
+}
+
+.navigation::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.navigation::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .18);
+
+  border-radius: 10px;
+}
+
+
+/* =========================================================
+   NAV ITEM
+   ========================================================= */
+
+.nav-item {
+  width: 100%;
+  height: 49px;
+
+  margin-bottom: 3px;
+
+  padding: 0 14px;
+
+  display: flex;
+
+  align-items: center;
+
+  border-radius: 9px;
+
+  color: rgba(255, 255, 255, .92);
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background .2s ease,
+    transform .2s ease,
+    color .2s ease;
+}
+
+.nav-item:hover {
+  background:
+    rgba(255, 255, 255, .10);
+
+  color: #ffffff;
+}
+
+.nav-item.active {
+  background:
+    linear-gradient(
+      90deg,
+      #367ff0,
+      #2d6ed5
+    );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, .10);
+}
+
+
+/* =========================================================
+   NAV ICON
+   ========================================================= */
+
+.nav-icon {
+  width: 28px;
+
+  flex: 0 0 28px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin-right: 9px;
+
+  font-size: 20px;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   NAV NAME
+   ========================================================= */
+
+.nav-name {
+  min-width: 0;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  font-size: 14px;
+
+  line-height: 20px;
+
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   SIDEBAR USER
+   ========================================================= */
+
+.sidebar-user {
+  flex-shrink: 0;
+
+  margin: 0 12px;
+
+  padding: 15px 9px;
+
+  display: flex;
+
+  align-items: center;
+
+  border-top:
+    1px solid rgba(255, 255, 255, .12);
+}
+
+
+/* =========================================================
+   USER AVATAR
+   ========================================================= */
+
+.user-avatar {
+  width: 43px;
+  height: 43px;
+
+  flex: 0 0 43px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #eaf2ff;
+
+  font-size: 27px;
+
+  box-shadow:
+    0 2px 7px rgba(0, 0, 0, .10);
+}
+
+
+/* =========================================================
+   USER INFO
+   ========================================================= */
+
+.user-info {
+  min-width: 0;
+
+  margin-left: 10px;
+}
+
+.user-name {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  font-size: 13px;
+
+  line-height: 18px;
+
+  font-weight: 700;
+}
+
+.user-role {
+  margin-top: 2px;
+
+  font-size: 11px;
+
+  line-height: 15px;
+
+  color: rgba(255, 255, 255, .78);
+}
+
+
+/* =========================================================
+   ONLINE STATUS
+   ========================================================= */
+
+.online-status {
+  margin-top: 4px;
+
+  display: flex;
+
+  align-items: center;
+
+  font-size: 10px;
+
+  line-height: 14px;
+
+  color: rgba(255, 255, 255, .82);
+}
+
+.online-status span {
+  width: 7px;
+  height: 7px;
+
+  margin-right: 5px;
+
+  border-radius: 50%;
+
+  background: #27d37d;
+
+  box-shadow:
+    0 0 0 2px rgba(39, 211, 125, .15);
+}
+
+/* =====================================================
+   LOGIN / REGISTRATION NAVIGATION
+===================================================== */
+
+.auth-navigation {
+  padding: 0 12px 12px;
+
+  border-top:
+    1px solid rgba(255, 255, 255, .08);
+
+  padding-top: 10px;
+}
+
+.auth-nav-item {
+  margin-bottom: 3px;
+}
+
+
+/* Registration */
+
+.auth-nav-item:first-child:hover {
+  background: rgba(255, 255, 255, .12);
+}
+
+
+/* Login */
+
+.auth-nav-item:last-child:hover {
+  background: rgba(255, 255, 255, .12);
+}
+/* =========================================================
+   MAIN AREA
+   ========================================================= */
+
+.main-area {
+  width: calc(100% - 255px);
+
+  min-height: 100vh;
+
+  margin-left: 255px;
+
+  background: #f5f7fb;
+
+  transition:
+    margin-left .3s ease,
+    width .3s ease;
+}
+
+
+/* =========================================================
+   TOP HEADER
+   ========================================================= */
+
+.top-header {
+  position: sticky;
+
+  top: 0;
+
+  z-index: 50;
+
+  width: 100%;
+  height: 71px;
+
+  padding: 0 28px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  background: #ffffff;
+
+  border-bottom:
+    1px solid #e9edf3;
+
+  box-shadow:
+    0 1px 3px rgba(16, 24, 40, .02);
+}
+
+
+/* =========================================================
+   HEADER LEFT
+   ========================================================= */
+
+.header-left {
+  min-width: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  flex: 1;
+}
+
+
+/* =========================================================
+   MENU BUTTON
+   ========================================================= */
+
+.menu-button {
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  margin-right: 18px;
+
+  padding: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #344054;
+
+  font-size: 24px;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background .2s ease,
+    color .2s ease;
+}
+
+.menu-button:hover {
+  background: #f2f4f7;
+
+  color: #1764d8;
+}
+
+
+/* =========================================================
+   SEARCH BOX
+   ========================================================= */
+
+.search-box {
+  width: min(495px, 100%);
+
+  height: 40px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 13px;
+
+  border:
+    1px solid #dce2eb;
+
+  border-radius: 9px;
+
+  background: #fbfcfe;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+.search-box:focus-within {
+  background: #ffffff;
+
+  border-color: #1764d8;
+
+  box-shadow:
+    0 0 0 3px rgba(23, 100, 216, .08);
+}
+
+
+/* =========================================================
+   SEARCH ICON
+   ========================================================= */
+
+.search-icon {
+  flex: 0 0 auto;
+
+  color: #7a8495;
+
+  font-size: 23px;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   SEARCH INPUT
+   ========================================================= */
+
+.search-box input {
+  width: 100%;
+
+  min-width: 0;
+
+  height: 100%;
+
+  padding: 0 0 0 10px;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #344054;
+
+  font-family: inherit;
+
+  font-size: 13px;
+}
+
+.search-box input::placeholder {
+  color: #98a2b3;
+}
+
+
+/* =========================================================
+   HEADER RIGHT
+   ========================================================= */
+
+.header-right {
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 24px;
+}
+
+
+/* =========================================================
+   HEADER ICON
+   ========================================================= */
+
+.header-icon {
+  position: relative;
+
+  width: 28px;
+  height: 32px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #475467;
+
+  font-size: 23px;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    color .2s ease,
+    transform .2s ease;
+}
+
+.header-icon:hover {
+  color: #1764d8;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   BADGE
+   ========================================================= */
+
+.badge {
+  position: absolute;
+
+  top: -4px;
+  right: -5px;
+
+  width: 17px;
+  height: 17px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #e53935;
+
+  color: #ffffff;
+
+  font-size: 9px;
+
+  line-height: 17px;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 1px 3px rgba(229, 57, 53, .25);
+}
+
+
+/* =========================================================
+   ADMIN PROFILE
+   ========================================================= */
+
+.admin-profile {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: max-content;
+}
+
+.admin-details {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  justify-content: center;
+}
+
+.admin-details strong {
+  color: #344054;
+
+  font-size: 12px;
+
+  line-height: 17px;
+
+  font-weight: 700;
+}
+
+.admin-details span {
+  margin-top: 1px;
+
+  color: #667085;
+
+  font-size: 10px;
+
+  line-height: 14px;
+}
+
+
+/* =========================================================
+   ADMIN AVATAR
+   ========================================================= */
+
+.admin-avatar {
+  width: 42px;
+  height: 42px;
+
+  flex: 0 0 42px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #eef3fa;
+
+  font-size: 27px;
+
+  box-shadow:
+    0 1px 4px rgba(16, 24, 40, .06);
+}
+
+
+/* =========================================================
+   PROFILE ARROW
+   ========================================================= */
+
+.profile-arrow {
+  color: #667085;
+
+  font-size: 20px;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.content {
+  width: 100%;
+
+  min-height: calc(100vh - 71px);
+
+  padding: 28px;
+
+  background: #f5f7fb;
+}
+
+
+/* =========================================================
+   ROUTER OUTLET CHILDREN
+   ========================================================= */
+
+.content > * {
+  width: 100%;
+}
+
+
+/* =========================================================
+   SIDEBAR OPEN/CLOSE SUPPORT
+   ========================================================= */
+
+/*
+ * Desktop par sidebar close hone par
+ * main area full width ho jayega.
+ */
+
+.hospital-app:has(.sidebar.closed) .main-area {
+  width: 100%;
+
+  margin-left: 0;
+}
+
+
+/* =========================================================
+   LARGE SCREEN
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+  .sidebar {
+    width: 235px;
+
+    min-width: 235px;
+  }
+
+  .main-area {
+    width: calc(100% - 235px);
+
+    margin-left: 235px;
+  }
+
+  .top-header {
+    padding: 0 20px;
+  }
+
+  .content {
+    padding: 22px;
+  }
+
+  .search-box {
+    width: 390px;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 950px) {
+
+  .sidebar {
+    width: 255px;
+
+    min-width: 255px;
+
+    transform: translateX(-100%);
+  }
+
+  .sidebar:not(.closed) {
+    transform: translateX(0);
+  }
+
+  .main-area {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+  .top-header {
+    padding: 0 18px;
+  }
+
+  .search-box {
+    width: 350px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .top-header {
+    height: 65px;
+
+    padding: 0 13px;
+
+    gap: 10px;
+  }
+
+  .header-left {
+    flex: 1;
+  }
+
+  .menu-button {
+    margin-right: 10px;
+  }
+
+  .search-box {
+    width: 100%;
+
+    height: 38px;
+  }
+
+  .header-right {
+    gap: 10px;
+  }
+
+  .admin-details {
+    display: none;
+  }
+
+  .profile-arrow {
+    display: none;
+  }
+
+  .admin-avatar {
+    width: 38px;
+    height: 38px;
+
+    flex-basis: 38px;
+
+    font-size: 24px;
+  }
+
+  .header-icon {
+    width: 25px;
+
+    font-size: 20px;
+  }
+
+  .content {
+    min-height: calc(100vh - 65px);
+
+    padding: 16px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 500px) {
+
+  .sidebar {
+    width: 260px;
+
+    min-width: 260px;
+  }
+
+  .search-box {
+    max-width: none;
+  }
+
+  .search-box input {
+    font-size: 12px;
+  }
+
+  .header-right {
+    gap: 7px;
+  }
+
+  .header-icon {
+    display: none;
+  }
+
+  .content {
+    padding: 12px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL SCREEN
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+  .search-box input::placeholder {
+    font-size: 10px;
+  }
+
+  .content {
+    padding: 10px;
+  }
+
+  /* =====================================================
+   LOGOUT BUTTON
+===================================================== */
+
+.logout-button {
+  width: calc(100% - 24px);
+
+  margin: 10px 12px;
+
+  border: none;
+
+  background: #000000 !important;
+
+  color: #ffffff !important;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px 14px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  text-align: left;
+
+  transition: all 0.2s ease;
+}
+
+
+/* ICON */
+
+.logout-button .nav-icon {
+  color: #ffffff;
+
+  font-size: 17px;
+
+  flex-shrink: 0;
+}
+
+
+/* TEXT */
+
+.logout-button .nav-name {
+  color: #ffffff;
+
+  font-weight: 600;
+}
+
+
+/* HOVER */
+
+.logout-button:hover {
+  background: #222222 !important;
+
+  color: #ffffff !important;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 4px 10px
+    rgba(0, 0, 0, 0.25);
+}
+
+
+/* ACTIVE / FOCUS */
+
+.logout-button:focus,
+.logout-button:active {
+  background: #000000 !important;
+
+  color: #ffffff !important;
+
+  outline: none;
+}
+
+
+/* DISABLE NAV ITEM HOVER CSS */
+
+.logout-button.nav-item:hover {
+  background: #222222 !important;
+}
+
+}
+
+#logoutbtn {
+  color: #000000;
+}
